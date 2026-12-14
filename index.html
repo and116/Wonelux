@@ -1,0 +1,3401 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wonelux Studio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- gif.js para generación de GIFs animados en el navegador -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js"></script>
+    <!-- omggif para decodificar GIFs en GIF a Tira -->
+    <script src="https://cdn.jsdelivr.net/npm/omggif@1.0.10/omggif.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        woneBg: '#02060d',
+                        woneSidebar: '#040b17',
+                        woneCard: '#061224',
+                        woneInput: '#030914',
+                        woneBorder: '#0c2d57',
+                        woneAccent: '#00b4ff',
+                        woneAccentHover: '#0090d9',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: radial-gradient(circle at top right, #062147 0%, #030917 45%, #010308 100%);
+            color: #f3f4f6;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Personalización de Sliders (Range Inputs) estilo referencia */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 5px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #0066ff, #00e5ff);
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #00d4ff;
+            margin-top: -5.5px;
+            box-shadow: 0 0 0 2px #061224, 0 0 10px rgba(0, 212, 255, 0.85);
+            transition: transform 0.1s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* Fondo de cuadrícula transparente (Checkerboard) */
+        .checkerboard {
+            background-color: #030a14;
+            background-image: 
+                linear-gradient(45deg, #08182e 25%, transparent 25%), 
+                linear-gradient(-45deg, #08182e 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #08182e 75%), 
+                linear-gradient(-45deg, transparent 75%, #08182e 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+        }
+
+        /* Scrollbar sutil */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #02060d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0d3669;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0095ff;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row antialiased selection:bg-cyan-500 selection:text-black">
+
+    <!-- Portada de Acceso con Logo Transparente y Contraseña (061126) -->
+    <div id="wonelux-lockscreen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#02060d]/95 backdrop-blur-xl px-4 transition-all duration-500">
+        <div class="w-full max-w-md flex flex-col items-center text-center">
+            <!-- Logo Vectorial WONELUX GIF STUDIO (100% Fondo Transparente, sin cuadro negro) -->
+            <div class="w-full max-w-sm mb-6 select-none drop-shadow-[0_10px_30px_rgba(0,212,255,0.32)]">
+                <svg viewBox="0 0 800 420" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#f8fafc"/>
+                            <stop offset="30%" stop-color="#cbd5e1"/>
+                            <stop offset="55%" stop-color="#64748b"/>
+                            <stop offset="80%" stop-color="#e2e8f0"/>
+                            <stop offset="100%" stop-color="#94a3b8"/>
+                        </linearGradient>
+                        <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#38bdf8"/>
+                            <stop offset="45%" stop-color="#0088ff"/>
+                            <stop offset="80%" stop-color="#00e5ff"/>
+                            <stop offset="100%" stop-color="#004499"/>
+                        </linearGradient>
+                        <linearGradient id="swooshGrad" x1="15%" y1="80%" x2="85%" y2="15%">
+                            <stop offset="0%" stop-color="#94a3b8"/>
+                            <stop offset="35%" stop-color="#e2e8f0"/>
+                            <stop offset="55%" stop-color="#00d4ff"/>
+                            <stop offset="100%" stop-color="#0055cc"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Monograma W Entrelazado -->
+                    <path d="M235 65 H295 L350 205 L388 115 L368 65 H422 L468 185 L515 65 H560 L470 250 L418 135 L365 250 L275 82 Z" fill="url(#metalGrad)"/>
+                    <path d="M418 135 L470 250 L505 170 L468 185 Z" fill="url(#purpleGrad)"/>
+
+                    <!-- Órbita / Swoosh Metálico-Púrpura -->
+                    <path d="M250 130 C 130 210, 210 275, 435 195 C 635 125, 675 30, 495 45 C 635 15, 685 115, 445 210 C 200 305, 95 220, 250 130 Z" fill="url(#swooshGrad)"/>
+
+                    <!-- Texto Principal WONELUX -->
+                    <text x="400" y="330" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="92" letter-spacing="6">
+                        <tspan fill="url(#metalGrad)">WONE</tspan><tspan fill="url(#purpleGrad)">LUX</tspan>
+                    </text>
+
+                    <!-- Líneas laterales y Subtítulo GIF STUDIO -->
+                    <line x1="85" y1="368" x2="225" y2="368" stroke="url(#purpleGrad)" stroke-width="3" stroke-linecap="round"/>
+                    <text x="400" y="376" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="500" font-size="22" letter-spacing="14" fill="#cbd5e1">GIF STUDIO</text>
+                    <line x1="575" y1="368" x2="715" y2="368" stroke="url(#purpleGrad)" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <!-- Casilla de Contraseña -->
+            <form id="wonelux-access-form" class="w-full max-w-xs space-y-3 bg-woneCard/80 border border-woneBorder p-5 rounded-2xl shadow-2xl">
+                <div class="text-left">
+                    <label for="wonelux-pass-input" class="block text-xs font-medium text-gray-300 mb-1.5">Clave de Acceso al Estudio</label>
+                    <div class="relative">
+                        <input type="password" id="wonelux-pass-input" placeholder="Ingresa la contraseña..." autocomplete="off" class="w-full bg-woneInput border border-woneBorder focus:border-cyan-400 rounded-xl px-4 py-3 text-sm text-white text-center tracking-widest focus:outline-none transition-colors">
+                    </div>
+                    <p id="wonelux-pass-error" class="hidden text-[11px] text-red-400 mt-1.5 text-center font-medium">Contraseña incorrecta. Intenta de nuevo.</p>
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-semibold text-sm py-3 px-5 rounded-xl transition-all shadow-lg shadow-cyan-500/30 flex items-center justify-center gap-2">
+                    <i data-lucide="lock-open" class="w-4 h-4"></i>
+                    <span>Entrar al Estudio</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notificación Toast Flotante (Reemplazo elegante de alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Barra Superior Móvil -->
+    <header class="md:hidden flex items-center justify-between bg-woneSidebar border-b border-woneBorder px-4 py-3 sticky top-0 z-40">
+        <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400">
+                <i data-lucide="wand-2" class="w-4 h-4"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-base leading-tight text-white">Wonelux</h1>
+                <p class="text-[10px] text-gray-400 leading-none">Suite de Creación HD</p>
+            </div>
+        </div>
+        <button id="mobile-menu-btn" class="p-2 rounded-lg bg-woneCard border border-woneBorder text-gray-300 hover:text-white">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+    </header>
+
+    <!-- Sidebar Lateral Izquierda (Clon exacto) -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-woneSidebar border-r border-woneBorder transform -translate-x-full md:translate-x-0 md:static transition-transform duration-200 ease-in-out flex flex-col justify-between shrink-0">
+        <div>
+            <!-- Branding Wonelux -->
+            <div class="p-5 border-b border-woneBorder/60">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="wand-2" class="w-5 h-5 text-cyan-400"></i>
+                    <span class="font-bold text-lg tracking-tight text-white">Wonelux</span>
+                </div>
+                <p class="text-xs text-gray-400 mt-1">Suite de Creación HD</p>
+                <p class="text-[11px] text-cyan-400 mt-0.5 font-medium">Creado por Coquita</p>
+            </div>
+
+            <!-- Navegación de 8 Herramientas -->
+            <nav class="p-3 space-y-1" id="sidebar-nav">
+                <button data-tab="enhance" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white transition-colors">
+                    <i data-lucide="sliders" class="w-4 h-4 text-gray-400"></i>
+                    <span>Mejorar Calidad</span>
+                </button>
+                <button data-tab="crop" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white transition-colors">
+                    <i data-lucide="crop" class="w-4 h-4 text-gray-400"></i>
+                    <span>Recorte Libre de Imagen</span>
+                </button>
+                <button data-tab="video2gif" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white transition-colors">
+                    <i data-lucide="film" class="w-4 h-4 text-gray-400"></i>
+                    <span>De Video a GIF</span>
+                </button>
+                <button data-tab="blink" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium bg-[#0b2342] text-cyan-400 transition-colors">
+                    <i data-lucide="eye" class="w-4 h-4 text-amber-400"></i>
+                    <span>Laboratorio Parpadeo</span>
+                </button>
+                <button data-tab="blink2" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white transition-colors">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-sky-400"></i>
+                    <span>Parpadeos Avanzados</span>
+                </button>
+                <button data-tab="pcback" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white transition-colors">
+                    <i data-lucide="monitor" class="w-4 h-4 text-gray-400"></i>
+                    <span>Pcbacks y Pstyle</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Indicador HD Garantizado -->
+        <div class="p-4 m-3 rounded-xl bg-woneCard border border-woneBorder">
+            <div class="flex items-center gap-2 text-xs font-semibold text-emerald-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Motor Render HD Activo
+            </div>
+            <p class="text-[11px] text-gray-400 mt-1 leading-relaxed">
+                Carga y exportación sin pérdida de nitidez. Compatible con xat.com.
+            </p>
+        </div>
+    </aside>
+
+    <!-- Overlay móvil para cerrar menú -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/60 z-30 hidden md:hidden"></div>
+
+    <!-- Área Principal de Trabajo -->
+    <main class="flex-1 p-5 md:p-8 lg:p-10 max-w-6xl mx-auto w-full">
+
+        <!-- ===================================================================== -->
+        <!-- 4. LABORATORIO PARPADEO (VISTA PRINCIPAL POR DEFECTO)                 -->
+        <!-- ===================================================================== -->
+        <section id="tab-blink" class="tab-content block">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-white tracking-tight">Laboratorio Parpadeo</h2>
+                <p class="text-sm text-gray-400 mt-1 max-w-2xl leading-relaxed">
+                    Coloca tu imagen base en HD. Puedes crear un GIF animado de varios frames con o sin el efecto de oscurecimiento activado. (Si eliges 1 frame, se descargará un PNG estático).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Columna Izquierda: Controles y Ajustes -->
+                <div class="lg:col-span-6 bg-woneCard border border-woneBorder rounded-xl p-5 space-y-5">
+                    
+                    <!-- Subir Imagen Base -->
+                    <div>
+                        <label for="blink-upload" class="flex flex-col items-center justify-center border border-dashed border-gray-600 hover:border-cyan-400 rounded-xl py-6 px-4 cursor-pointer bg-woneInput/50 hover:bg-woneInput transition-all group">
+                            <div class="w-10 h-10 rounded-lg bg-cyan-500/15 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform mb-2">
+                                <i data-lucide="image" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-sm font-medium text-gray-200">Subir Imagen Base</span>
+                            <span class="text-[11px] text-gray-500 mt-0.5">Soporta PNG, JPG, WEBP en Alta Definición</span>
+                        </label>
+                        <input type="file" id="blink-upload" accept="image/*" class="hidden">
+                    </div>
+
+                    <!-- Switch Efecto Parpadeo -->
+                    <div class="flex items-center justify-between pt-1">
+                        <div class="flex items-center gap-2">
+                            <span class="text-amber-400 text-sm">⚡</span>
+                            <span class="text-sm font-semibold text-white">Efecto Parpadeo</span>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="blink-enabled" class="sr-only peer" checked>
+                            <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-woneAccent"></div>
+                        </label>
+                    </div>
+
+                    <!-- Cantidad de Frames -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5">
+                            <label class="text-xs font-medium text-gray-300">Cantidad de Frames (Duración)</label>
+                            <span class="text-[11px] text-cyan-400">Recomendado: 30 (Curva Wonelux)</span>
+                        </div>
+                        <input type="number" id="blink-frames" value="30" min="1" max="60" class="w-full bg-woneInput border border-woneBorder rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+
+                    <!-- Velocidad FPS -->
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1.5">Velocidad del Parpadeo (FPS)</label>
+                        <input type="number" id="blink-fps" value="15" min="1" max="60" class="w-full bg-woneInput border border-woneBorder rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+
+                    <!-- Forma del Parpadeo -->
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1.5">Forma del Parpadeo</label>
+                        <select id="blink-shape" class="w-full bg-woneInput border border-woneBorder rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                            <option value="square">Cuadrado</option>
+                            <option value="circle">Circular (Avatar xat)</option>
+                            <option value="rounded">Bordes Redondeados</option>
+                        </select>
+                    </div>
+
+                    <!-- Resolución de Salida (HD Garantizado) -->
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1.5">Resolución de Salida (Calidad HD)</label>
+                        <select id="blink-resolution" class="w-full bg-woneInput border border-woneBorder rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                            <option value="400" selected>400px (HD - Recomendado)</option>
+                            <option value="600">600px (Full HD Ultra Nítido)</option>
+                            <option value="800">800px (Super HD Master)</option>
+                            <option value="240">240px (Estándar HD)</option>
+                            <option value="130">130px (Avatar GIF xatimg)</option>
+                            <option value="80">80px (Avatar Directo xat)</option>
+                        </select>
+                    </div>
+
+                    <!-- Formato de Exportación -->
+                    <div>
+                        <label class="block text-xs font-semibold text-cyan-400 mb-1.5">Formato de Exportación</label>
+                        <select id="blink-format" class="w-full bg-woneInput border border-woneBorder rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                            <option value="strip" selected>Tira / Sprite Sheet (PNG HD)</option>
+                            <option value="gif">GIF Animado (.GIF xatimg 130px HD)</option>
+                        </select>
+                    </div>
+
+                    <!-- Efectos de Video (Chroma Key) -->
+                    <div class="pt-2 border-t border-woneBorder">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="video" class="w-4 h-4 text-cyan-400"></i>
+                                <span class="text-xs font-semibold text-gray-200">Efectos de Video (Chroma Key)</span>
+                            </div>
+                            <button type="button" id="btn-clear-all-effects" class="hidden text-[11px] text-red-400 hover:text-red-300 flex items-center gap-1 transition-colors">
+                                <i data-lucide="trash-2" class="w-3 h-3"></i>
+                                <span>Eliminar todos</span>
+                            </button>
+                        </div>
+                        
+                        <label for="blink-video-upload" class="w-full flex items-center justify-center gap-2 bg-woneInput hover:bg-[#0a1d38] border border-woneBorder rounded-lg py-2.5 px-4 text-xs font-medium text-gray-200 cursor-pointer transition-colors">
+                            <i data-lucide="plus" class="w-4 h-4 text-cyan-400"></i>
+                            <span id="blink-video-label">Añadir Video de Efecto</span>
+                        </label>
+                        <input type="file" id="blink-video-upload" accept="video/mp4,video/webm" multiple class="hidden">
+
+                        <!-- Galería Seleccionable de 16 Efectos Integrados -->
+                        <div class="mt-3 pt-3 border-t border-woneBorder/70">
+                            <span class="block text-[11px] font-medium text-gray-400 mb-2">Efectos Integrados (16 Efectos - Activar / Desactivar):</span>
+                            <div id="preset-effects-selector" class="grid grid-cols-2 gap-1.5 max-h-56 overflow-y-auto pr-1"></div>
+                        </div>
+
+                        <!-- Lista dinámica de efectos activos (Permite múltiples efectos y eliminar cada uno) -->
+                        <div id="video-effects-list" class="mt-3 space-y-2.5"></div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Vista Previa en Tiempo Real y Encuadre -->
+                <div class="lg:col-span-6 bg-woneCard border border-woneBorder rounded-xl p-6 flex flex-col items-center">
+                    
+                    <!-- Lienzo de Vista Previa -->
+                    <div class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-lg border-2 border-cyan-400/80 shadow-[0_0_25px_rgba(0,212,255,0.28)] overflow-hidden checkerboard flex items-center justify-center mb-5">
+                        <canvas id="blink-preview-canvas" width="400" height="400" class="w-full h-full object-contain cursor-move"></canvas>
+                        <div id="blink-frame-badge" class="absolute top-2 right-2 bg-black/75 backdrop-blur-sm text-[10px] font-mono text-cyan-300 px-2 py-0.5 rounded border border-white/10">
+                            Frame 1/30
+                        </div>
+                    </div>
+
+                    <!-- Control Zoom -->
+                    <div class="w-full max-w-xs mb-4">
+                        <div class="flex items-center justify-center gap-1.5 text-xs font-medium text-gray-300 mb-2">
+                            <i data-lucide="search" class="w-3.5 h-3.5 text-gray-400"></i>
+                            <span>Zoom (<span id="blink-zoom-label">100%</span>)</span>
+                        </div>
+                        <input type="range" id="blink-zoom" min="0.5" max="3" step="0.05" value="1" class="w-full">
+                    </div>
+
+                    <!-- Control Rotación -->
+                    <div class="w-full max-w-xs mb-5">
+                        <div class="flex items-center justify-center gap-1.5 text-xs font-medium text-gray-300 mb-2">
+                            <i data-lucide="rotate-cw" class="w-3.5 h-3.5 text-gray-400"></i>
+                            <span>Rotación</span>
+                        </div>
+                        <select id="blink-rotation" class="w-full bg-woneInput border border-woneBorder rounded-lg px-3 py-2 text-xs text-center text-white focus:outline-none focus:border-cyan-400">
+                            <option value="0">0°</option>
+                            <option value="90">90°</option>
+                            <option value="180">180°</option>
+                            <option value="270">270°</option>
+                        </select>
+                    </div>
+
+                    <!-- Cruceta de Posición (Flechas) -->
+                    <div class="grid grid-cols-3 gap-2 w-32 mb-6">
+                        <div></div>
+                        <button id="pos-up" class="p-2.5 rounded-lg bg-woneInput hover:bg-cyan-500/20 border border-woneBorder text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+                            <i data-lucide="chevron-up" class="w-4 h-4"></i>
+                        </button>
+                        <div></div>
+                        <button id="pos-left" class="p-2.5 rounded-lg bg-woneInput hover:bg-cyan-500/20 border border-woneBorder text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        </button>
+                        <button id="pos-reset" title="Centrar imagen" class="p-2.5 rounded-lg bg-woneInput hover:bg-cyan-500/20 border border-woneBorder text-cyan-400 flex items-center justify-center text-[10px] font-bold">
+                            •
+                        </button>
+                        <button id="pos-right" class="p-2.5 rounded-lg bg-woneInput hover:bg-cyan-500/20 border border-woneBorder text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                        <div></div>
+                        <button id="pos-down" class="p-2.5 rounded-lg bg-woneInput hover:bg-cyan-500/20 border border-woneBorder text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+                            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                        <div></div>
+                    </div>
+
+                    <!-- Botón Principal Descargar Tira de Imágenes -->
+                    <button id="btn-download-strip-direct" class="w-full max-w-xs flex items-center justify-center gap-2.5 bg-woneAccent hover:bg-woneAccentHover text-white font-semibold text-sm py-3.5 px-5 rounded-xl transition-all shadow-lg shadow-cyan-500/30">
+                        <i data-lucide="columns" class="w-4 h-4"></i>
+                        <span id="btn-download-blink-text">Descargar Tira de Imágenes</span>
+                    </button>
+                    
+                    <!-- Miniatura de la Curva de Parpadeo (Referencia Visual) -->
+                    <div class="w-full mt-6 pt-4 border-t border-woneBorder">
+                        <div class="flex items-center justify-between text-[11px] text-gray-400 mb-2">
+                            <span>Secuencia de Parpadeo (Curva Wonelux)</span>
+                            <span class="text-cyan-400 font-medium">Inicio → Oscuridad Total → Retorno</span>
+                        </div>
+                        <canvas id="blink-strip-minimap" width="600" height="36" class="w-full h-9 rounded border border-woneBorder bg-black"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 4B. PARPADEOS AVANZADOS (DIRECCIÓN, FORMA Y ROTACIÓN)                 -->
+        <!-- ===================================================================== -->
+        <section id="tab-blink2" class="tab-content hidden">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-white tracking-tight">Parpadeos Avanzados (Formas y Dirección)</h2>
+                <p class="text-sm text-gray-400 mt-1 max-w-2xl leading-relaxed">
+                    Crea parpadeos dinámicos con cierres de párpado, iris circular, rotación, persianas o destellos, respetando siempre la Curva Wonelux y las medidas exactas de xatimg.com.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Columna Izquierda: Controles y Ajustes -->
+                <div class="lg:col-span-6 bg-woneCard border border-woneBorder rounded-xl p-5 space-y-5">
+                    
+                    <!-- Subir Imagen Base -->
+                    <div>
+                        <label for="blink2-upload" class="flex flex-col items-center justify-center border border-dashed border-gray-600 hover:border-cyan-400 rounded-xl py-6 px-4 cursor-pointer bg-woneInput/50 hover:bg-woneInput transition-all group">
+                            <div class="w-10 h-10 rounded-lg bg-sky-500/15 flex items-center justify-center text-sky-400 group-hover:scale-110 transition-transform mb-2">
+                                <i data-lucide="image" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-sm font-medium text-gray-200">Subir Imagen Base</span>
+                            <span class="text-[11px] text-gray-500 mt-0.5">Soporta PNG, JPG, WEBP en Alta Definición</span>
+                        </label>
+                        <input type="file" id="blink2-upload" accept="image/*" class="hidden">
+                    </div>
+
+                    <!-- Switch Efecto Parpadeo -->
+                    <div class="flex items-center justify-between pt-1">
+                        <div class="flex items-center gap-2">
+                            <span class="text-sky-400 text-sm">✨</span>
+                            <span class="text-sm font-semibold text-white">Activar Estilo de Parpadeo</span>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="blink2-enabled" class="sr-only peer" checked>
+                            <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-woneAccent"></div>
+                        </label>
+                    </div>
+
+                    <!-- Tipo de Parpadeo Avanzado -->
+                    <div>
+                        <label class="block text-xs font-semibold text-sky-400 mb-1.5">Tipo de Parpadeo (Dirección / Forma / Rotación)</label>
+                        <select id="blink2-style" class="w-full bg-woneInput border border-sky-400/50 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                            <option value="eyelid" selected>1. Cierre de Párpado (Arriba y Abajo)</option>
+                            <option value="iris">2. Iris / Obturador Circular (Centro)</option>
+                            <option value="rotation">3. Rotación / Aspas Giratorias</option>
+                            <option value="diagonal">4. Barrido Diagonal (Ángulo 45°)</option>
+                            <option value="curtains">5. Cortinas Laterales (Izquierda / Derecha)</option>
+                            <option value="diamond">6. Rombo / Diamante Central</option>
+                            <option value="blinds">7. Persianas Horizontales</option>
+                            <option value="flash">8. Destello Blanco (Flash Suave)</option>
+                            <option value="ripples">9. Ondas / Círculos Concéntricos</option>
+                            <option value="vblinds">10. Persianas Verticales</option>
+                        </select>
+                    </div>
+
+                    <!-- Cantidad de Frames -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5">
+                            <label class="text-xs font-medium text-gray-300">Cantidad de Frames (Duración)</label>
+                            <span class="text-[11px] text-cyan-400">Recomendado: 30 (Curva Wonelux)</span>
+                        </div>
+                        <input type="number" id="blink2-frames" value="30" min="1" max="60" class="w-full bg-woneInput border border-woneBorder rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+
+                    <!-- Velocidad FPS -->
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1.5">Velocidad del Parpadeo (FPS)</label>
+                        <input type="number" id="blink2-fps" value="15" min="1" max="60" class="w-full bg-woneInput border border-woneBorder rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+
+                    <!-- Forma del Contenedor -->
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1.5">Forma del Avatar</label>
+                        <select id="blink2-shape" class="w-full bg-woneInput border border-woneBorder rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                            <option value="square">Cuadrado</option>
+                            <option value="circle">Circular (Avatar xat)</option>
+                            <option value="rounded">Bordes Redondeados</option>
+                        </select>
+                    </div>
+
+                    <!-- Resolución de Salida -->
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1.5">Resolución de Salida (Calidad HD)</label>
+                        <select id="blink2-resolution" class="w-full bg-woneInput border border-woneBorder rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                            <option value="400" selected>400px (HD - Recomendado)</option>
+                            <option value="600">600px (Full HD Ultra Nítido)</option>
+                            <option value="800">800px (Super HD Master)</option>
+                            <option value="240">240px (Estándar HD)</option>
+                            <option value="130">130px (Avatar GIF xatimg)</option>
+                            <option value="80">80px (Avatar Directo xat)</option>
+                        </select>
+                    </div>
+
+                    <!-- Formato de Exportación -->
+                    <div>
+                        <label class="block text-xs font-semibold text-cyan-400 mb-1.5">Formato de Exportación</label>
+                        <select id="blink2-format" class="w-full bg-woneInput border border-woneBorder rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                            <option value="strip" selected>Tira / Sprite Sheet (PNG HD)</option>
+                            <option value="gif">GIF Animado (.GIF xatimg 130px HD)</option>
+                        </select>
+                    </div>
+
+                    <!-- Efectos de Video (Chroma Key) -->
+                    <div class="pt-2 border-t border-woneBorder">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="video" class="w-4 h-4 text-cyan-400"></i>
+                                <span class="text-xs font-semibold text-gray-200">Efectos de Video (Chroma Key)</span>
+                            </div>
+                            <button type="button" id="btn2-clear-all-effects" class="hidden text-[11px] text-red-400 hover:text-red-300 flex items-center gap-1 transition-colors">
+                                <i data-lucide="trash-2" class="w-3 h-3"></i>
+                                <span>Eliminar todos</span>
+                            </button>
+                        </div>
+                        
+                        <label for="blink2-video-upload" class="w-full flex items-center justify-center gap-2 bg-woneInput hover:bg-[#0a1d38] border border-woneBorder rounded-lg py-2.5 px-4 text-xs font-medium text-gray-200 cursor-pointer transition-colors">
+                            <i data-lucide="plus" class="w-4 h-4 text-cyan-400"></i>
+                            <span>Añadir Video de Efecto</span>
+                        </label>
+                        <input type="file" id="blink2-video-upload" accept="video/mp4,video/webm" multiple class="hidden">
+
+                        <!-- Galería Seleccionable de 16 Efectos Integrados -->
+                        <div class="mt-3 pt-3 border-t border-woneBorder/70">
+                            <span class="block text-[11px] font-medium text-gray-400 mb-2">Efectos Integrados (16 Efectos - Activar / Desactivar):</span>
+                            <div id="preset2-effects-selector" class="grid grid-cols-2 gap-1.5 max-h-56 overflow-y-auto pr-1"></div>
+                        </div>
+
+                        <!-- Lista dinámica de efectos activos -->
+                        <div id="video2-effects-list" class="mt-3 space-y-2.5"></div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Vista Previa en Tiempo Real y Encuadre -->
+                <div class="lg:col-span-6 bg-woneCard border border-woneBorder rounded-xl p-6 flex flex-col items-center">
+                    
+                    <!-- Lienzo de Vista Previa -->
+                    <div class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-lg border-2 border-sky-400/80 shadow-[0_0_25px_rgba(0,180,255,0.28)] overflow-hidden checkerboard flex items-center justify-center mb-5">
+                        <canvas id="blink2-preview-canvas" width="400" height="400" class="w-full h-full object-contain cursor-move"></canvas>
+                        <div id="blink2-frame-badge" class="absolute top-2 right-2 bg-black/75 backdrop-blur-sm text-[10px] font-mono text-sky-300 px-2 py-0.5 rounded border border-white/10">
+                            Frame 1/30
+                        </div>
+                    </div>
+
+                    <!-- Control Zoom -->
+                    <div class="w-full max-w-xs mb-4">
+                        <div class="flex items-center justify-center gap-1.5 text-xs font-medium text-gray-300 mb-2">
+                            <i data-lucide="search" class="w-3.5 h-3.5 text-gray-400"></i>
+                            <span>Zoom (<span id="blink2-zoom-label">100%</span>)</span>
+                        </div>
+                        <input type="range" id="blink2-zoom" min="0.5" max="3" step="0.05" value="1" class="w-full">
+                    </div>
+
+                    <!-- Control Rotación -->
+                    <div class="w-full max-w-xs mb-5">
+                        <div class="flex items-center justify-center gap-1.5 text-xs font-medium text-gray-300 mb-2">
+                            <i data-lucide="rotate-cw" class="w-3.5 h-3.5 text-gray-400"></i>
+                            <span>Rotación</span>
+                        </div>
+                        <select id="blink2-rotation" class="w-full bg-woneInput border border-woneBorder rounded-lg px-3 py-2 text-xs text-center text-white focus:outline-none focus:border-cyan-400">
+                            <option value="0">0°</option>
+                            <option value="90">90°</option>
+                            <option value="180">180°</option>
+                            <option value="270">270°</option>
+                        </select>
+                    </div>
+
+                    <!-- Cruceta de Posición -->
+                    <div class="grid grid-cols-3 gap-2 w-32 mb-6">
+                        <div></div>
+                        <button id="pos2-up" class="p-2.5 rounded-lg bg-woneInput hover:bg-cyan-500/20 border border-woneBorder text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+                            <i data-lucide="chevron-up" class="w-4 h-4"></i>
+                        </button>
+                        <div></div>
+                        <button id="pos2-left" class="p-2.5 rounded-lg bg-woneInput hover:bg-cyan-500/20 border border-woneBorder text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        </button>
+                        <button id="pos2-reset" title="Centrar imagen" class="p-2.5 rounded-lg bg-woneInput hover:bg-cyan-500/20 border border-woneBorder text-sky-400 flex items-center justify-center text-[10px] font-bold">
+                            •
+                        </button>
+                        <button id="pos2-right" class="p-2.5 rounded-lg bg-woneInput hover:bg-cyan-500/20 border border-woneBorder text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                        <div></div>
+                        <button id="pos2-down" class="p-2.5 rounded-lg bg-woneInput hover:bg-cyan-500/20 border border-woneBorder text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+                            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                        <div></div>
+                    </div>
+
+                    <!-- Botón Principal Descargar -->
+                    <button id="btn2-download-strip-direct" class="w-full max-w-xs flex items-center justify-center gap-2.5 bg-woneAccent hover:bg-woneAccentHover text-white font-semibold text-sm py-3.5 px-5 rounded-xl transition-all shadow-lg shadow-cyan-500/30">
+                        <i data-lucide="columns" class="w-4 h-4"></i>
+                        <span id="btn2-download-blink-text">Descargar Tira de Imágenes</span>
+                    </button>
+                    
+                    <!-- Miniatura de la Curva de Parpadeo -->
+                    <div class="w-full mt-6 pt-4 border-t border-woneBorder">
+                        <div class="flex items-center justify-between text-[11px] text-gray-400 mb-2">
+                            <span>Secuencia de Parpadeo (Curva Wonelux)</span>
+                            <span class="text-sky-400 font-medium">Inicio → Cierre Total → Retorno</span>
+                        </div>
+                        <canvas id="blink2-strip-minimap" width="600" height="36" class="w-full h-9 rounded border border-woneBorder bg-black"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 1. MEJORAR CALIDAD DE IMAGEN HD                                       -->
+        <!-- ===================================================================== -->
+        <section id="tab-enhance" class="tab-content hidden">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-white tracking-tight">Mejorar Calidad de Imagen HD</h2>
+                <p class="text-sm text-gray-400 mt-1">Aumenta la resolución, aplica filtros de nitidez y guarda tus imágenes en Alta Definición.</p>
+            </div>
+
+            <div class="bg-woneCard border border-woneBorder rounded-xl p-6 max-w-3xl">
+                <label for="enhance-upload" class="flex flex-col items-center justify-center border border-dashed border-gray-600 hover:border-cyan-400 rounded-xl py-10 px-4 cursor-pointer bg-woneInput/40 hover:bg-woneInput transition-all">
+                    <i data-lucide="upload" class="w-7 h-7 text-cyan-400 mb-2"></i>
+                    <span class="text-sm font-medium text-gray-200">Sube una imagen para mejorarla</span>
+                    <span class="text-xs text-gray-500 mt-1">Escalamiento HD 2x + Realce de Nitidez y Contraste</span>
+                </label>
+                <input type="file" id="enhance-upload" accept="image/*" class="hidden">
+
+                <div id="enhance-workspace" class="hidden mt-6 space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-woneInput p-4 rounded-xl border border-woneBorder">
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1">Nitidez HD: <span id="enh-sharp-val" class="text-white">30%</span></label>
+                            <input type="range" id="enh-sharp" min="0" max="100" value="30" class="w-full">
+                        </div>
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1">Contraste: <span id="enh-contrast-val" class="text-white">110%</span></label>
+                            <input type="range" id="enh-contrast" min="80" max="150" value="110" class="w-full">
+                        </div>
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1">Saturación: <span id="enh-sat-val" class="text-white">115%</span></label>
+                            <input type="range" id="enh-sat" min="80" max="160" value="115" class="w-full">
+                        </div>
+                    </div>
+
+                    <!-- Galería de Filtros Fotográficos HD -->
+                    <div class="bg-woneInput p-4 rounded-xl border border-woneBorder">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="text-xs font-semibold text-gray-200 flex items-center gap-1.5">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-cyan-400"></i>
+                                <span>Filtros Fotográficos HD</span>
+                            </span>
+                            <span id="enh-filter-active-label" class="text-[11px] text-cyan-400 font-medium">Original HD</span>
+                        </div>
+                        <div id="enhance-filters-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <button type="button" data-filter="none" data-label="Original HD" class="enh-filter-btn active px-3 py-2 rounded-lg border border-cyan-400 bg-cyan-500/25 text-white text-xs font-medium transition-all">Original HD</button>
+                            <button type="button" data-filter="anime" data-label="Anime / Vibrante" class="enh-filter-btn px-3 py-2 rounded-lg border border-woneBorder bg-woneCard text-gray-300 hover:border-gray-600 hover:text-white text-xs font-medium transition-all">Anime / Vibrante</button>
+                            <button type="button" data-filter="cinema" data-label="Cine Dramático" class="enh-filter-btn px-3 py-2 rounded-lg border border-woneBorder bg-woneCard text-gray-300 hover:border-gray-600 hover:text-white text-xs font-medium transition-all">Cine Dramático</button>
+                            <button type="button" data-filter="warm" data-label="Luz Cálida" class="enh-filter-btn px-3 py-2 rounded-lg border border-woneBorder bg-woneCard text-gray-300 hover:border-gray-600 hover:text-white text-xs font-medium transition-all">Luz Cálida</button>
+                            <button type="button" data-filter="cool" data-label="Frío / Cristal" class="enh-filter-btn px-3 py-2 rounded-lg border border-woneBorder bg-woneCard text-gray-300 hover:border-gray-600 hover:text-white text-xs font-medium transition-all">Frío / Cristal</button>
+                            <button type="button" data-filter="neon" data-label="Neón / Cyberpunk" class="enh-filter-btn px-3 py-2 rounded-lg border border-woneBorder bg-woneCard text-gray-300 hover:border-gray-600 hover:text-white text-xs font-medium transition-all">Neón / Cyberpunk</button>
+                            <button type="button" data-filter="vintage" data-label="Vintage Retro" class="enh-filter-btn px-3 py-2 rounded-lg border border-woneBorder bg-woneCard text-gray-300 hover:border-gray-600 hover:text-white text-xs font-medium transition-all">Vintage Retro</button>
+                            <button type="button" data-filter="bw" data-label="Blanco y Negro HD" class="enh-filter-btn px-3 py-2 rounded-lg border border-woneBorder bg-woneCard text-gray-300 hover:border-gray-600 hover:text-white text-xs font-medium transition-all">Blanco y Negro HD</button>
+                            <button type="button" data-filter="pastel" data-label="Suave / Pastel" class="enh-filter-btn px-3 py-2 rounded-lg border border-woneBorder bg-woneCard text-gray-300 hover:border-gray-600 hover:text-white text-xs font-medium transition-all">Suave / Pastel</button>
+                            <button type="button" data-filter="sunset" data-label="Atardecer Dorado" class="enh-filter-btn px-3 py-2 rounded-lg border border-woneBorder bg-woneCard text-gray-300 hover:border-gray-600 hover:text-white text-xs font-medium transition-all">Atardecer Dorado</button>
+                            <button type="button" data-filter="emerald" data-label="Esmeralda / Bosque" class="enh-filter-btn px-3 py-2 rounded-lg border border-woneBorder bg-woneCard text-gray-300 hover:border-gray-600 hover:text-white text-xs font-medium transition-all">Esmeralda / Bosque</button>
+                            <button type="button" data-filter="studio" data-label="Brillo de Estudio" class="enh-filter-btn px-3 py-2 rounded-lg border border-woneBorder bg-woneCard text-gray-300 hover:border-gray-600 hover:text-white text-xs font-medium transition-all">Brillo de Estudio</button>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center bg-black/50 p-4 rounded-xl border border-woneBorder">
+                        <canvas id="enhance-canvas" class="max-h-80 rounded-lg object-contain"></canvas>
+                    </div>
+                    <div>
+                        <label class="text-xs text-gray-400 block mb-1.5">Tamaño de Exportación:</label>
+                        <select id="enh-export-size" class="w-full bg-woneInput border border-woneBorder rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                            <option value="2x" selected>Original Ultra HD (2x Máxima Resolución)</option>
+                            <option value="600">Optimizado xatimg.com (600px Nítido y Ligero)</option>
+                        </select>
+                    </div>
+                    <button id="btn-download-enhance" class="w-full bg-woneAccent hover:bg-woneAccentHover text-white font-semibold py-3 rounded-xl text-sm flex items-center justify-center gap-2">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Descargar Imagen Mejorada en Ultra HD (PNG)</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 2. RECORTE LIBRE DE IMAGEN HD                                         -->
+        <!-- ===================================================================== -->
+        <section id="tab-crop" class="tab-content hidden">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-white tracking-tight">Recorte libre de imagen HD</h2>
+                <p class="text-sm text-gray-400 mt-1">Acomoda la imagen dentro del área arrastrando, usando zoom o flechas y descárgala en alta calidad.</p>
+            </div>
+
+            <div class="bg-woneCard border border-woneBorder rounded-xl p-6 max-w-3xl space-y-5">
+                <div>
+                    <button id="btn-remove-bg-sim" class="w-full flex items-center justify-center gap-2 bg-woneAccent hover:bg-woneAccentHover text-white font-semibold text-xs py-3 px-4 rounded-lg transition-colors">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>Eliminar Fondo Automático (HD)</span>
+                    </button>
+                </div>
+
+                <label for="crop-upload" class="flex flex-col items-center justify-center border border-dashed border-gray-600 hover:border-cyan-400 rounded-xl py-8 px-4 cursor-pointer bg-woneInput/40 hover:bg-woneInput transition-all">
+                    <i data-lucide="image" class="w-6 h-6 text-cyan-400 mb-2"></i>
+                    <span class="text-sm font-medium text-gray-200">Subir imagen</span>
+                </label>
+                <input type="file" id="crop-upload" accept="image/*" class="hidden">
+
+                <div id="crop-workspace" class="hidden flex flex-col items-center space-y-4 pt-2">
+                    <div class="w-72 h-72 checkerboard rounded-xl border-2 border-cyan-400 overflow-hidden">
+                        <canvas id="crop-canvas" width="600" height="600" class="w-full h-full cursor-move"></canvas>
+                    </div>
+                    <div class="w-full max-w-xs">
+                        <label class="text-xs text-gray-400 block text-center mb-1">Zoom Recorte HD</label>
+                        <input type="range" id="crop-zoom" min="0.5" max="3" step="0.05" value="1" class="w-full">
+                    </div>
+                    <button id="btn-download-crop" class="w-full max-w-xs bg-woneAccent hover:bg-woneAccentHover text-white font-semibold py-3 rounded-xl text-sm flex items-center justify-center gap-2">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Descargar Recorte HD (600x600)</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 3. DE VIDEO (WEBM/MP4) A GIF (HD)                                     -->
+        <!-- ===================================================================== -->
+        <section id="tab-video2gif" class="tab-content hidden">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-white tracking-tight">De Video (WebM/MP4) a GIF (HD)</h2>
+                <p class="text-sm text-gray-400 mt-1">Extrae fragmentos de videos con línea de tiempo estilo After Effects.</p>
+            </div>
+
+            <div class="space-y-4 max-w-3xl">
+                <div class="bg-woneCard border border-woneBorder rounded-xl p-5">
+                    <h3 class="text-sm font-semibold text-white mb-3 pb-2 border-b border-woneBorder">1. Cargar y Cortar Video</h3>
+                    <label for="v2g-upload" class="flex flex-col items-center justify-center border border-dashed border-gray-600 hover:border-cyan-400 rounded-xl py-8 px-4 cursor-pointer bg-woneInput/40 hover:bg-woneInput transition-all">
+                        <i data-lucide="file-video" class="w-6 h-6 text-cyan-400 mb-2"></i>
+                        <span class="text-sm font-medium text-gray-200">Subir Video (WebM/MP4)</span>
+                    </label>
+                    <input type="file" id="v2g-upload" accept="video/mp4,video/webm" class="hidden">
+                    <video id="v2g-player" controls class="hidden w-full max-h-64 rounded-lg mt-4 bg-black"></video>
+                </div>
+
+                <div class="bg-woneCard border border-woneBorder rounded-xl p-5">
+                    <h3 class="text-sm font-semibold text-white mb-3 pb-2 border-b border-woneBorder">2. Encuadre y Formato HD</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1">Resolución de Salida (xatimg.com)</label>
+                            <select id="v2g-res" class="w-full bg-woneInput border border-woneBorder rounded-lg px-3 py-2 text-sm text-white">
+                                <option value="130" selected>130px (Avatar GIF xatimg - Válido)</option>
+                                <option value="80">80px (Avatar Directo xat)</option>
+                                <option value="240">240px (HD Nítido Uso Libre)</option>
+                                <option value="400">400px (Ultra HD Uso Libre)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1">FPS de Captura</label>
+                            <input type="number" id="v2g-fps" value="15" min="5" max="30" class="w-full bg-woneInput border border-woneBorder rounded-lg px-3 py-2 text-sm text-white">
+                        </div>
+                    </div>
+                    <button id="btn-convert-v2g" class="mt-4 w-full bg-woneAccent hover:bg-woneAccentHover text-white font-semibold py-3 rounded-xl text-sm flex items-center justify-center gap-2">
+                        <i data-lucide="film" class="w-4 h-4"></i>
+                        <span>Exportar Fragmento a GIF (xatimg.com)</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 8. PCBACKS Y PSTYLE (SECUENCIAS A GIF)                                -->
+        <!-- ===================================================================== -->
+        <section id="tab-pcback" class="tab-content hidden">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-white tracking-tight">Pcbacks y Pstyle (Secuencias a GIF)</h2>
+                <p class="text-sm text-gray-400 mt-1">Sube tu secuencia de imágenes para unirlas en un GIF animado en alta calidad con las medidas exactas de xat.com.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-4xl">
+                <div class="lg:col-span-6 bg-woneCard border border-woneBorder rounded-xl p-5 space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1.5">Formato del Proyecto:</label>
+                        <select id="pcback-format" class="w-full bg-woneInput border border-woneBorder rounded-lg px-3.5 py-2.5 text-sm text-white">
+                            <option value="728x486">Pcback (728 × 486 px)</option>
+                            <option value="130x110">Pstyle (130 × 110 px)</option>
+                            <option value="130x130">Avatar GIF xatimg (130 × 130 px)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 mb-1.5">Velocidad (FPS):</label>
+                        <input type="number" id="pcback-fps" value="10" min="1" max="30" class="w-full bg-woneInput border border-woneBorder rounded-lg px-3.5 py-2.5 text-sm text-white">
+                    </div>
+
+                    <label for="pcback-upload" class="flex flex-col items-center justify-center border border-dashed border-gray-600 hover:border-cyan-400 rounded-xl py-7 px-4 cursor-pointer bg-woneInput/40 hover:bg-woneInput transition-all">
+                        <i data-lucide="image" class="w-6 h-6 text-cyan-400 mb-2"></i>
+                        <span class="text-sm font-medium text-gray-200 text-center">Subir Secuencia de Imágenes</span>
+                    </label>
+                    <input type="file" id="pcback-upload" accept="image/*" multiple class="hidden">
+
+                    <button id="btn-create-pcback" class="w-full flex items-center justify-center gap-2 bg-woneAccent hover:bg-woneAccentHover text-white font-semibold py-3 rounded-xl text-sm transition-colors">
+                        <i data-lucide="film" class="w-4 h-4"></i>
+                        <span>Crear GIF Animado HD</span>
+                    </button>
+                </div>
+
+                <div class="lg:col-span-6 bg-woneCard border border-woneBorder rounded-xl p-5 flex flex-col items-center justify-center">
+                    <span class="text-xs font-semibold text-gray-300 mb-3">Vista Previa</span>
+                    <div class="w-full h-56 checkerboard rounded-xl border border-woneBorder flex items-center justify-center p-4">
+                        <canvas id="pcback-preview-canvas" width="364" height="243" class="max-w-full max-h-full border border-cyan-400/70 rounded"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================================= -->
+    <!-- SCRIPT PRINCIPAL DE WONELUX STUDIO                                        -->
+    <!-- ========================================================================= -->
+    <script>
+        // Inicializar iconos Lucide
+        lucide.createIcons();
+
+        // Control de Portada y Clave de Acceso (061126)
+        (function initAccessGate() {
+            const lockscreen = document.getElementById('wonelux-lockscreen');
+            const accessForm = document.getElementById('wonelux-access-form');
+            const passInput = document.getElementById('wonelux-pass-input');
+            const passError = document.getElementById('wonelux-pass-error');
+
+            if (accessForm && lockscreen && passInput) {
+                accessForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    if (passInput.value.trim() === '061126') {
+                        passError.classList.add('hidden');
+                        lockscreen.classList.add('opacity-0', 'pointer-events-none');
+                        setTimeout(() => {
+                            lockscreen.style.display = 'none';
+                        }, 500);
+                        showToast('Bienvenido a Wonelux GIF Studio HD', 'success');
+                    } else {
+                        passError.classList.remove('hidden');
+                        passInput.classList.add('border-red-500');
+                        passInput.value = '';
+                        passInput.focus();
+                    }
+                });
+
+                passInput.addEventListener('input', () => {
+                    passError.classList.add('hidden');
+                    passInput.classList.remove('border-red-500');
+                });
+            }
+        })();
+
+        // Sistema de notificaciones Toast (cero alert())
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                info: 'bg-[#061529] border-cyan-400/50 text-cyan-200',
+                success: 'bg-emerald-950/90 border-emerald-500/50 text-emerald-200',
+                error: 'bg-red-950/90 border-red-500/50 text-red-200'
+            };
+            toast.className = `px-4 py-3 rounded-xl border backdrop-blur-md shadow-xl text-xs font-medium flex items-center gap-2.5 transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type]}`;
+            toast.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // Navegación entre pestañas y menú móvil
+        const navItems = document.querySelectorAll('.nav-item');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+
+        function toggleMobileMenu(show) {
+            if (show) {
+                sidebar.classList.remove('-translate-x-full');
+                sidebarOverlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                sidebarOverlay.classList.add('hidden');
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', () => toggleMobileMenu(true));
+        sidebarOverlay.addEventListener('click', () => toggleMobileMenu(false));
+
+        navItems.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.getAttribute('data-tab');
+                
+                // Actualizar botones activos
+                navItems.forEach(item => {
+                    item.classList.remove('bg-[#0b2342]', 'text-cyan-400', 'active');
+                    item.classList.add('text-gray-300');
+                });
+                btn.classList.add('bg-[#0b2342]', 'text-cyan-400', 'active');
+                btn.classList.remove('text-gray-300');
+
+                // Mostrar sección correspondiente
+                tabContents.forEach(sec => sec.classList.add('hidden'));
+                document.getElementById(`tab-${target}`).classList.remove('hidden');
+
+                toggleMobileMenu(false);
+            });
+        });
+
+        // =========================================================================
+        // MOTOR CENTRAL: LABORATORIO PARPADEO (CURVA EXACTA DE LA TIRA DE 30 FRAMES)
+        // =========================================================================
+        const blinkState = {
+            image: null,
+            videoEffects: [], // Lista de múltiples efectos de video y preestablecidos activos
+            zoom: 1,
+            rotation: 0,
+            offsetX: 0,
+            offsetY: 0,
+            isDragging: false,
+            dragStartX: 0,
+            dragStartY: 0,
+            currentFrame: 0,
+            lastTick: 0
+        };
+        // Catálogo de los 16 efectos integrados numerados consecutivamente
+        const PRESET_CATALOG = [
+            { key: 'bokeh_white', name: '1. Bokeh Blanco', defaultTint: '#ffffff' },
+            { key: 'electric_frame', name: '2. Marco Eléctrico', defaultTint: '#ffffff' },
+            { key: 'stars_4pt', name: '3. Destellos 4 Puntas', defaultTint: '#ffffff' },
+            { key: 'sparks_lightning', name: '4. Partículas y Rayos', defaultTint: '#ffffff' },
+            { key: 'neon_target', name: '5. Estrellas Mira Neón', defaultTint: '#e879f9' },
+            { key: 'blue_sparkles', name: '6. Estrellas Azules', defaultTint: '#60a5fa' },
+            { key: 'bokeh_dots', name: '7. Bokeh y Puntos', defaultTint: '#ffffff' },
+            { key: 'soft_bokeh', name: '8. Bokeh Difuminado', defaultTint: '#ffffff' },
+            { key: 'sliding_drops', name: '9. Gotas Deslizantes', defaultTint: '#ffffff' },
+            { key: 'snow_dust', name: '10. Nieve y Polvo', defaultTint: '#ffffff' },
+            { key: 'vintage_scratches', name: '11. Película Antigua', defaultTint: '#ffffff' },
+            { key: 'yellow_fireflies', name: '12. Luciérnagas Luz', defaultTint: '#facc15' },
+            { key: 'star_dust_glow', name: '13. Polvo Estelar', defaultTint: '#ffffff' },
+            { key: 'gray_soft_bokeh', name: '14. Bokeh Gris Suave', defaultTint: '#d1d5db' },
+            { key: 'pink_petals', name: '15. Pétalos Rosados', defaultTint: '#f9a8d4' },
+            { key: 'luceros_glow', name: '16. Brillitos Luceros', defaultTint: '#fef08a' }
+        ];
+
+        // Generar semillas deterministas para cada efecto integrado
+        const PRESET_PARTICLES = Array.from({ length: 85 }, (_, i) => ({
+            x: ((i * 73) % 100) / 100,
+            y: ((i * 41 + 17) % 100) / 100,
+            r: 0.015 + ((i * 19) % 45) / 1000,
+            speed: 0.4 + ((i * 29) % 100) / 100,
+            phase: (i * 1.37) % (Math.PI * 2),
+            alpha: 0.35 + ((i * 31) % 65) / 100
+        }));
+
+        function renderPresetSelector() {
+            const container = document.getElementById('preset-effects-selector');
+            if (!container) return;
+            container.innerHTML = '';
+
+            PRESET_CATALOG.forEach(preset => {
+                const isActive = blinkState.videoEffects.some(ef => ef.presetKey === preset.key);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `flex items-center justify-between px-2.5 py-2 rounded-lg border text-[11px] font-medium transition-all text-left ${
+                    isActive
+                        ? 'bg-cyan-500/20 border-cyan-400 text-white'
+                        : 'bg-woneInput border-woneBorder text-gray-300 hover:border-gray-600 hover:text-white'
+                }`;
+                btn.innerHTML = `
+                    <span class="truncate pr-1">${preset.name}</span>
+                    <span class="w-2 h-2 rounded-full shrink-0 ${isActive ? 'bg-cyan-400 shadow-[0_0_8px_#00e5ff]' : 'bg-gray-600'}"></span>
+                `;
+                btn.addEventListener('click', () => {
+                    const existing = blinkState.videoEffects.find(ef => ef.presetKey === preset.key);
+                    if (existing) {
+                        removeVideoEffect(existing.id);
+                    } else {
+                        blinkState.videoEffects.push({
+                            id: 'preset_' + preset.key + '_' + Date.now(),
+                            presetKey: preset.key,
+                            name: preset.name,
+                            bgMode: 'black',
+                            threshold: 35,
+                            zoom: 1.0,
+                            speed: 1.0,
+                            tintEnabled: false,
+                            tintColor: preset.defaultTint
+                        });
+                        renderPresetSelector();
+                        renderVideoEffectsList();
+                        renderMinimapStrip();
+                        showToast(`Efecto "${preset.name}" activado en HD`, 'success');
+                    }
+                });
+                container.appendChild(btn);
+            });
+        }
+
+        // Crear una imagen base demo de alta resolución por defecto para vista previa inmediata
+        function createDefaultDemoImage() {
+            const c = document.createElement('canvas');
+            c.width = 400;
+            c.height = 400;
+            const ctx = c.getContext('2d');
+
+            const grad = ctx.createLinearGradient(0, 0, 400, 400);
+            grad.addColorStop(0, '#1e1b4b');
+            grad.addColorStop(1, '#312e81');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 400, 400);
+
+            ctx.fillStyle = '#e0e7ff';
+            ctx.font = 'bold 26px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('WONELUX HD', 200, 190);
+
+            ctx.fillStyle = '#818cf8';
+            ctx.font = '14px Inter, sans-serif';
+            ctx.fillText('Sube tu imagen base para comenzar', 200, 222);
+
+            const img = new Image();
+            img.onload = () => {
+                blinkState.image = img;
+                renderMinimapStrip();
+                if (!blink2State.image) {
+                    blink2State.image = img;
+                    renderMinimap2Strip();
+                }
+            };
+            img.src = c.toDataURL('image/png');
+        }
+
+        // Mejora automática a Resolución HD (mínimo 800px) con realce sutil de nitidez al subir cualquier imagen
+        function enhanceUploadedImageToHD(sourceImg) {
+            return new Promise((resolve) => {
+                const minTarget = 800;
+                const maxSide = Math.max(sourceImg.width, sourceImg.height);
+                const scale = maxSide < minTarget ? (minTarget / maxSide) : 1;
+                const targetW = Math.round(sourceImg.width * scale);
+                const targetH = Math.round(sourceImg.height * scale);
+
+                const hdCanvas = document.createElement('canvas');
+                hdCanvas.width = targetW;
+                hdCanvas.height = targetH;
+                const hdCtx = hdCanvas.getContext('2d');
+                hdCtx.imageSmoothingEnabled = true;
+                hdCtx.imageSmoothingQuality = 'high';
+                hdCtx.filter = 'contrast(104%) saturate(104%)';
+                hdCtx.drawImage(sourceImg, 0, 0, targetW, targetH);
+                hdCtx.filter = 'none';
+
+                const hdImg = new Image();
+                hdImg.onload = () => resolve(hdImg);
+                hdImg.src = hdCanvas.toDataURL('image/png', 1.0);
+            });
+        }
+        // Curva de parpadeo exacta a la imagen 2 (transición gradual suave y oscuridad breve en los 4 cuadros centrales)
+        function getBlinkDarkness(frameIndex, totalFrames) {
+            if (totalFrames <= 1) return 0;
+            const mid = (totalFrames - 1) / 2;
+            const distFromCenter = Math.abs(frameIndex - mid) / mid;
+            if (distFromCenter <= 0.10) return 1;
+            const norm = (distFromCenter - 0.10) / 0.90;
+            const darkness = Math.pow(Math.cos(norm * Math.PI * 0.5), 2.35);
+            return Math.max(0, Math.min(1, darkness));
+        }
+
+        // Dibuja un frame individual en alta definición
+        function renderBlinkFrame(ctx, size, frameIndex, totalFrames, isBlinkEnabled) {
+            ctx.save();
+            ctx.clearRect(0, 0, size, size);
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+
+            const shape = document.getElementById('blink-shape').value;
+            ctx.beginPath();
+            if (shape === 'circle') {
+                ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+            } else if (shape === 'rounded') {
+                const r = size * 0.16;
+                ctx.roundRect(0, 0, size, size, r);
+            } else {
+                ctx.rect(0, 0, size, size);
+            }
+            ctx.clip();
+
+            // Dibujar imagen base
+            if (blinkState.image) {
+                const img = blinkState.image;
+                const scaleFactor = size / 400;
+                ctx.save();
+                ctx.translate(size / 2 + blinkState.offsetX * scaleFactor, size / 2 + blinkState.offsetY * scaleFactor);
+                ctx.rotate((blinkState.rotation * Math.PI) / 180);
+                ctx.scale(blinkState.zoom, blinkState.zoom);
+
+                const baseScale = Math.max(size / img.width, size / img.height);
+                const drawW = img.width * baseScale;
+                const drawH = img.height * baseScale;
+                ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+                ctx.restore();
+            }
+
+            // Aplicar capa de parpadeo sobre la imagen base (igual que en la imagen 2, permitiendo que los destellos/efectos brillen encima)
+            if (isBlinkEnabled && totalFrames > 1) {
+                const darkness = getBlinkDarkness(frameIndex, totalFrames);
+                if (darkness > 0) {
+                    ctx.fillStyle = `rgba(0, 0, 0, ${darkness.toFixed(4)})`;
+                    ctx.fillRect(0, 0, size, size);
+                }
+            }
+
+            // Dibujar Efectos de Video y Preestablecidos (Chroma Key) en capas HD visibles incluso en la fase oscura
+            if (blinkState.videoEffects && blinkState.videoEffects.length > 0) {
+                blinkState.videoEffects.forEach(effect => {
+                    if (effect.presetKey) {
+                        drawPresetEffectOverlay(ctx, size, frameIndex, totalFrames, effect);
+                    } else if (effect.video && effect.video.readyState >= 2) {
+                        drawChromaVideoOverlay(ctx, size, effect);
+                    }
+                });
+            }
+
+            ctx.restore();
+        }
+
+        // Procesamiento Chroma Key independiente por capa de video
+        const offscreenVideoCanvas = document.createElement('canvas');
+        const offscreenVideoCtx = offscreenVideoCanvas.getContext('2d', { willReadFrequently: true });
+
+        function drawChromaVideoOverlay(targetCtx, size, effect) {
+            const video = effect.video;
+            const bgMode = effect.bgMode;
+            const threshold = effect.threshold;
+            const vZoom = effect.zoom;
+            const tintEnabled = effect.tintEnabled;
+            const tintColor = effect.tintColor;
+
+            offscreenVideoCanvas.width = size;
+            offscreenVideoCanvas.height = size;
+            offscreenVideoCtx.clearRect(0, 0, size, size);
+            offscreenVideoCtx.imageSmoothingEnabled = true;
+            offscreenVideoCtx.imageSmoothingQuality = 'high';
+
+            const scale = Math.max(size / video.videoWidth, size / video.videoHeight) * vZoom;
+            const w = video.videoWidth * scale;
+            const h = video.videoHeight * scale;
+            offscreenVideoCtx.drawImage(video, (size - w) / 2, (size - h) / 2, w, h);
+
+            if (bgMode !== 'none' || tintEnabled) {
+                const imgData = offscreenVideoCtx.getImageData(0, 0, size, size);
+                const data = imgData.data;
+
+                // Convertir hex a RGB si hay tinte
+                const tr = parseInt(tintColor.slice(1, 3), 16);
+                const tg = parseInt(tintColor.slice(3, 5), 16);
+                const tb = parseInt(tintColor.slice(5, 7), 16);
+
+                for (let i = 0; i < data.length; i += 4) {
+                    const r = data[i];
+                    const g = data[i + 1];
+                    const b = data[i + 2];
+
+                    if (bgMode === 'black') {
+                        const brightness = (r + g + b) / 3;
+                        if (brightness < threshold) {
+                            data[i + 3] = 0;
+                        } else if (brightness < threshold + 30) {
+                            data[i + 3] = ((brightness - threshold) / 30) * 255;
+                        }
+                    } else if (bgMode === 'green') {
+                        if (g > r + threshold && g > b + threshold) {
+                            data[i + 3] = 0;
+                        }
+                    }
+
+                    if (tintEnabled && data[i + 3] > 0) {
+                        const lum = (r * 0.299 + g * 0.587 + b * 0.114) / 255;
+                        data[i] = tr * lum;
+                        data[i + 1] = tg * lum;
+                        data[i + 2] = tb * lum;
+                    }
+                }
+                offscreenVideoCtx.putImageData(imgData, 0, 0);
+            }
+
+            targetCtx.drawImage(offscreenVideoCanvas, 0, 0);
+        }
+
+        // Renderiza cualquiera de los 15 efectos integrados en alta definición y procesa sus mismas barras de ajuste
+        function drawPresetEffectOverlay(targetCtx, size, frameIndex, totalFrames, effect) {
+            const t = ((frameIndex / Math.max(1, totalFrames)) * Math.PI * 2) * effect.speed;
+            offscreenVideoCanvas.width = size;
+            offscreenVideoCanvas.height = size;
+            offscreenVideoCtx.clearRect(0, 0, size, size);
+            offscreenVideoCtx.imageSmoothingEnabled = true;
+            offscreenVideoCtx.imageSmoothingQuality = 'high';
+
+            // Si bgMode es 'none', pintamos fondo negro sólido como el video original
+            if (effect.bgMode === 'none') {
+                offscreenVideoCtx.fillStyle = '#000000';
+                offscreenVideoCtx.fillRect(0, 0, size, size);
+            }
+
+            offscreenVideoCtx.save();
+            offscreenVideoCtx.translate(size / 2, size / 2);
+            offscreenVideoCtx.scale(effect.zoom, effect.zoom);
+            offscreenVideoCtx.translate(-size / 2, -size / 2);
+
+            const key = effect.presetKey;
+
+            if (key === 'bokeh_white' || key === 'soft_bokeh' || key === 'bokeh_dots' || key === 'gray_soft_bokeh') {
+                const count = key === 'bokeh_white' ? 18 : 26;
+                for (let i = 0; i < count; i++) {
+                    const p = PRESET_PARTICLES[i];
+                    const px = ((p.x + Math.sin(t * 0.5 + p.phase) * 0.08 + 1) % 1) * size;
+                    const py = ((p.y - (t * 0.08 * p.speed) + 10) % 1) * size;
+                    const radius = size * ((key === 'soft_bokeh' || key === 'gray_soft_bokeh') ? p.r * 2.1 : p.r * 1.35);
+                    const alpha = p.alpha * (0.45 + 0.55 * Math.sin(t + p.phase));
+
+                    if (key === 'soft_bokeh' || key === 'gray_soft_bokeh') {
+                        const grad = offscreenVideoCtx.createRadialGradient(px, py, 0, px, py, radius);
+                        grad.addColorStop(0, `rgba(255,255,255,${alpha})`);
+                        grad.addColorStop(1, 'rgba(255,255,255,0)');
+                        offscreenVideoCtx.fillStyle = grad;
+                    } else {
+                        offscreenVideoCtx.fillStyle = `rgba(255,255,255,${alpha})`;
+                    }
+                    offscreenVideoCtx.beginPath();
+                    offscreenVideoCtx.arc(px, py, radius, 0, Math.PI * 2);
+                    offscreenVideoCtx.fill();
+
+                    if (key === 'bokeh_dots' && i % 2 === 0) {
+                        offscreenVideoCtx.fillStyle = '#ffffff';
+                        offscreenVideoCtx.beginPath();
+                        offscreenVideoCtx.arc(((px + size * 0.12) % size), ((py + size * 0.08) % size), size * 0.005, 0, Math.PI * 2);
+                        offscreenVideoCtx.fill();
+                    }
+                }
+            } else if (key === 'electric_frame') {
+                const margin = size * 0.04;
+                offscreenVideoCtx.strokeStyle = '#ffffff';
+                offscreenVideoCtx.shadowColor = '#e0e7ff';
+                offscreenVideoCtx.shadowBlur = size * 0.035;
+                offscreenVideoCtx.lineWidth = Math.max(2, size * 0.008);
+
+                const drawLightningSegment = (x1, y1, x2, y2, segs) => {
+                    offscreenVideoCtx.beginPath();
+                    offscreenVideoCtx.moveTo(x1, y1);
+                    for (let s = 1; s < segs; s++) {
+                        const prog = s / segs;
+                        const jitter = Math.sin(t * 4 + s * 2.7 + x1) * (size * 0.018);
+                        const nx = x1 + (x2 - x1) * prog + (y1 === y2 ? 0 : jitter);
+                        const ny = y1 + (y2 - y1) * prog + (x1 === x2 ? 0 : jitter);
+                        offscreenVideoCtx.lineTo(nx, ny);
+                    }
+                    offscreenVideoCtx.lineTo(x2, y2);
+                    offscreenVideoCtx.stroke();
+                };
+
+                drawLightningSegment(margin, margin, size - margin, margin, 18);
+                drawLightningSegment(size - margin, margin, size - margin, size - margin, 18);
+                drawLightningSegment(size - margin, size - margin, margin, size - margin, 18);
+                drawLightningSegment(margin, size - margin, margin, margin, 18);
+            } else if (key === 'sparks_lightning') {
+                offscreenVideoCtx.fillStyle = '#ffffff';
+                for (let i = 0; i < 45; i++) {
+                    const p = PRESET_PARTICLES[i];
+                    const px = ((p.x + Math.cos(t + p.phase) * 0.05 + 1) % 1) * size;
+                    const py = ((p.y + Math.sin(t * 0.8 + p.phase) * 0.05 + 1) % 1) * size;
+                    const twinkle = Math.max(0, Math.sin(t * 2 + p.phase));
+                    offscreenVideoCtx.globalAlpha = twinkle;
+                    offscreenVideoCtx.beginPath();
+                    offscreenVideoCtx.arc(px, py, size * 0.006, 0, Math.PI * 2);
+                    offscreenVideoCtx.fill();
+                }
+                if (Math.sin(t * 3) > 0.3) {
+                    offscreenVideoCtx.globalAlpha = 0.85;
+                    offscreenVideoCtx.strokeStyle = '#ffffff';
+                    offscreenVideoCtx.lineWidth = Math.max(1.5, size * 0.005);
+                    offscreenVideoCtx.beginPath();
+                    let lx = size * 0.72, ly = size * 0.25;
+                    offscreenVideoCtx.moveTo(lx, ly);
+                    for (let k = 0; k < 6; k++) {
+                        lx += Math.cos(t + k) * size * 0.04;
+                        ly += size * 0.045;
+                        offscreenVideoCtx.lineTo(lx, ly);
+                    }
+                    offscreenVideoCtx.stroke();
+                }
+                offscreenVideoCtx.globalAlpha = 1;
+            } else if (key === 'stars_4pt' || key === 'blue_sparkles') {
+                const count = key === 'stars_4pt' ? 22 : 28;
+                const coreColor = key === 'blue_sparkles' ? '#93c5fd' : '#ffffff';
+                for (let i = 0; i < count; i++) {
+                    const p = PRESET_PARTICLES[i];
+                    const px = p.x * size;
+                    const py = ((p.y + (key === 'blue_sparkles' ? t * 0.03 : 0)) % 1) * size;
+                    const pulse = Math.max(0, Math.sin(t * 1.5 + p.phase));
+                    if (pulse < 0.1) continue;
+                    const arm = size * (0.025 + p.r * 0.9) * pulse;
+
+                    offscreenVideoCtx.save();
+                    offscreenVideoCtx.translate(px, py);
+                    offscreenVideoCtx.strokeStyle = coreColor;
+                    offscreenVideoCtx.shadowColor = coreColor;
+                    offscreenVideoCtx.shadowBlur = size * 0.02;
+                    offscreenVideoCtx.lineWidth = Math.max(1.2, size * 0.004);
+                    offscreenVideoCtx.beginPath();
+                    offscreenVideoCtx.moveTo(-arm, 0);
+                    offscreenVideoCtx.lineTo(arm, 0);
+                    offscreenVideoCtx.moveTo(0, -arm * 1.25);
+                    offscreenVideoCtx.lineTo(0, arm * 1.25);
+                    offscreenVideoCtx.stroke();
+                    offscreenVideoCtx.restore();
+                }
+            } else if (key === 'neon_target') {
+                for (let i = 0; i < 10; i++) {
+                    const p = PRESET_PARTICLES[i * 3];
+                    const px = p.x * size;
+                    const py = p.y * size;
+                    const pulse = 0.5 + 0.5 * Math.sin(t * 1.8 + p.phase);
+                    const arm = size * 0.03 * pulse;
+
+                    offscreenVideoCtx.save();
+                    offscreenVideoCtx.translate(px, py);
+                    offscreenVideoCtx.fillStyle = i % 2 === 0 ? '#e879f9' : '#ffffff';
+                    offscreenVideoCtx.beginPath();
+                    offscreenVideoCtx.moveTo(0, -arm);
+                    offscreenVideoCtx.quadraticCurveTo(0, 0, arm, 0);
+                    offscreenVideoCtx.quadraticCurveTo(0, 0, 0, arm);
+                    offscreenVideoCtx.quadraticCurveTo(0, 0, -arm, 0);
+                    offscreenVideoCtx.quadraticCurveTo(0, 0, 0, -arm);
+                    offscreenVideoCtx.fill();
+
+                    if (i < 3) {
+                        offscreenVideoCtx.strokeStyle = 'rgba(255,255,255,0.75)';
+                        offscreenVideoCtx.lineWidth = Math.max(1, size * 0.003);
+                        offscreenVideoCtx.beginPath();
+                        offscreenVideoCtx.arc(0, 0, arm * 1.6, t + i, t + i + Math.PI * 1.4);
+                        offscreenVideoCtx.stroke();
+                    }
+                    offscreenVideoCtx.restore();
+                }
+            } else if (key === 'sliding_drops') {
+                const count = 22;
+                for (let i = 0; i < count; i++) {
+                    const p = PRESET_PARTICLES[i];
+                    const px = p.x * size;
+                    const slide = ((t * 0.14 * p.speed) % 1);
+                    const py = ((p.y + slide) % 1) * size;
+                    const rx = size * (0.007 + p.r * 0.25);
+                    const ry = rx * 1.5;
+
+                    offscreenVideoCtx.save();
+                    offscreenVideoCtx.translate(px, py);
+                    offscreenVideoCtx.fillStyle = 'rgba(255, 255, 255, 0.18)';
+                    offscreenVideoCtx.beginPath();
+                    offscreenVideoCtx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+                    offscreenVideoCtx.fill();
+
+                    offscreenVideoCtx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+                    offscreenVideoCtx.lineWidth = Math.max(1, size * 0.003);
+                    offscreenVideoCtx.beginPath();
+                    offscreenVideoCtx.arc(0, 0, rx * 0.85, Math.PI * 0.15, Math.PI * 0.85);
+                    offscreenVideoCtx.stroke();
+
+                    offscreenVideoCtx.fillStyle = '#ffffff';
+                    offscreenVideoCtx.beginPath();
+                    offscreenVideoCtx.arc(-rx * 0.3, -ry * 0.3, rx * 0.22, 0, Math.PI * 2);
+                    offscreenVideoCtx.fill();
+                    offscreenVideoCtx.restore();
+                }
+            } else if (key === 'snow_dust' || key === 'star_dust_glow') {
+                const count = key === 'snow_dust' ? 75 : 45;
+                for (let i = 0; i < count; i++) {
+                    const p = PRESET_PARTICLES[i];
+                    const px = ((p.x + Math.sin(t * 0.7 + p.phase) * 0.04 + 1) % 1) * size;
+                    const py = ((p.y + (t * 0.11 * p.speed)) % 1) * size;
+                    const radius = size * (key === 'snow_dust' ? (0.004 + p.r * 0.16) : (0.005 + p.r * 0.22));
+                    const twinkle = key === 'star_dust_glow' ? (0.35 + 0.65 * Math.sin(t * 2.2 + p.phase)) : p.alpha;
+
+                    offscreenVideoCtx.fillStyle = `rgba(255,255,255,${twinkle})`;
+                    offscreenVideoCtx.beginPath();
+                    offscreenVideoCtx.arc(px, py, radius, 0, Math.PI * 2);
+                    offscreenVideoCtx.fill();
+                }
+            } else if (key === 'vintage_scratches') {
+                offscreenVideoCtx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+                offscreenVideoCtx.lineWidth = Math.max(1, size * 0.0025);
+                for (let l = 0; l < 3; l++) {
+                    if (Math.sin(t * 3 + l * 2.1) > 0.1) {
+                        const lx = ((0.18 + l * 0.31 + Math.sin(t * 5 + l) * 0.06) % 1) * size;
+                        offscreenVideoCtx.beginPath();
+                        offscreenVideoCtx.moveTo(lx, 0);
+                        offscreenVideoCtx.lineTo(lx + Math.cos(t * 4) * size * 0.01, size);
+                        offscreenVideoCtx.stroke();
+                    }
+                }
+                for (let h = 0; h < 6; h++) {
+                    const p = PRESET_PARTICLES[h * 7];
+                    const hx = ((p.x + Math.cos(t * 2 + h) * 0.15 + 1) % 1) * size;
+                    const hy = ((p.y + Math.sin(t * 1.7 + h) * 0.15 + 1) % 1) * size;
+                    offscreenVideoCtx.beginPath();
+                    offscreenVideoCtx.arc(hx, hy, size * (0.012 + p.r * 0.3), t + h, t + h + Math.PI * 1.3);
+                    offscreenVideoCtx.stroke();
+                }
+            } else if (key === 'yellow_fireflies') {
+                for (let i = 0; i < 24; i++) {
+                    const p = PRESET_PARTICLES[i];
+                    const px = ((p.x + Math.sin(t * 0.6 + p.phase) * 0.06 + 1) % 1) * size;
+                    const py = ((p.y + Math.cos(t * 0.5 + p.phase) * 0.06 + 1) % 1) * size;
+                    const glowR = size * (0.028 + p.r * 0.6);
+                    const pulse = 0.4 + 0.6 * Math.sin(t * 1.8 + p.phase);
+
+                    const grad = offscreenVideoCtx.createRadialGradient(px, py, 0, px, py, glowR);
+                    grad.addColorStop(0, `rgba(253, 224, 71, ${pulse})`);
+                    grad.addColorStop(0.35, `rgba(234, 179, 8, ${pulse * 0.55})`);
+                    grad.addColorStop(1, 'rgba(234, 179, 8, 0)');
+                    offscreenVideoCtx.fillStyle = grad;
+                    offscreenVideoCtx.beginPath();
+                    offscreenVideoCtx.arc(px, py, glowR, 0, Math.PI * 2);
+                    offscreenVideoCtx.fill();
+                }
+            } else if (key === 'pink_petals') {
+                for (let i = 0; i < 20; i++) {
+                    const p = PRESET_PARTICLES[i];
+                    const px = ((p.x + Math.sin(t * 0.9 + p.phase) * 0.09 + 1) % 1) * size;
+                    const py = ((p.y + (t * 0.13 * p.speed)) % 1) * size;
+                    const pw = size * (0.014 + p.r * 0.35);
+                    const ph = pw * 0.65;
+
+                    offscreenVideoCtx.save();
+                    offscreenVideoCtx.translate(px, py);
+                    offscreenVideoCtx.rotate(t * 1.4 + p.phase);
+                    offscreenVideoCtx.fillStyle = 'rgba(251, 207, 232, 0.85)';
+                    offscreenVideoCtx.shadowColor = 'rgba(244, 114, 182, 0.6)';
+                    offscreenVideoCtx.shadowBlur = size * 0.015;
+                    offscreenVideoCtx.beginPath();
+                    offscreenVideoCtx.ellipse(0, 0, pw, ph, 0, 0, Math.PI * 2);
+                    offscreenVideoCtx.fill();
+                    offscreenVideoCtx.restore();
+                }
+            } else if (key === 'luceros_glow') {
+                for (let i = 0; i < 24; i++) {
+                    const p = PRESET_PARTICLES[i * 2];
+                    const px = ((p.x + Math.sin(t * 0.35 + p.phase) * 0.03 + 1) % 1) * size;
+                    const py = ((p.y + Math.cos(t * 0.3 + p.phase) * 0.03 + 1) % 1) * size;
+                    const rawPulse = Math.max(0, Math.sin(t * 1.35 + p.phase));
+                    const twinkle = Math.pow(rawPulse, 1.8);
+                    if (twinkle < 0.04) continue;
+
+                    const isMajor = i % 3 === 0;
+                    const armLen = size * (isMajor ? (0.045 + p.r * 1.15) : (0.022 + p.r * 0.55)) * twinkle;
+                    const crossLen = armLen * 0.42;
+
+                    offscreenVideoCtx.save();
+                    offscreenVideoCtx.translate(px, py);
+
+                    const halo = offscreenVideoCtx.createRadialGradient(0, 0, 0, 0, 0, armLen * 0.28);
+                    halo.addColorStop(0, `rgba(255, 255, 255, ${(0.95 * twinkle).toFixed(3)})`);
+                    halo.addColorStop(0.22, `rgba(254, 249, 195, ${(0.35 * twinkle).toFixed(3)})`);
+                    halo.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                    offscreenVideoCtx.fillStyle = halo;
+                    offscreenVideoCtx.beginPath();
+                    offscreenVideoCtx.arc(0, 0, armLen * 0.28, 0, Math.PI * 2);
+                    offscreenVideoCtx.fill();
+
+                    const vGrad = offscreenVideoCtx.createLinearGradient(0, -armLen, 0, armLen);
+                    vGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+                    vGrad.addColorStop(0.5, `rgba(255, 255, 255, ${(0.98 * twinkle).toFixed(3)})`);
+                    vGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+                    const hGrad = offscreenVideoCtx.createLinearGradient(-armLen * 0.88, 0, armLen * 0.88, 0);
+                    hGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+                    hGrad.addColorStop(0.5, `rgba(255, 255, 255, ${(0.98 * twinkle).toFixed(3)})`);
+                    hGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+                    offscreenVideoCtx.lineCap = 'round';
+                    offscreenVideoCtx.lineWidth = Math.max(0.8, size * 0.0022);
+
+                    offscreenVideoCtx.strokeStyle = vGrad;
+                    offscreenVideoCtx.beginPath();
+                    offscreenVideoCtx.moveTo(0, -armLen);
+                    offscreenVideoCtx.lineTo(0, armLen);
+                    offscreenVideoCtx.stroke();
+
+                    offscreenVideoCtx.strokeStyle = hGrad;
+                    offscreenVideoCtx.beginPath();
+                    offscreenVideoCtx.moveTo(-armLen * 0.88, 0);
+                    offscreenVideoCtx.lineTo(armLen * 0.88, 0);
+                    offscreenVideoCtx.stroke();
+
+                    if (isMajor) {
+                        offscreenVideoCtx.rotate(Math.PI / 4);
+                        offscreenVideoCtx.lineWidth = Math.max(0.6, size * 0.0014);
+                        offscreenVideoCtx.strokeStyle = `rgba(255, 255, 255, ${(0.55 * twinkle).toFixed(3)})`;
+                        offscreenVideoCtx.beginPath();
+                        offscreenVideoCtx.moveTo(0, -crossLen);
+                        offscreenVideoCtx.lineTo(0, crossLen);
+                        offscreenVideoCtx.moveTo(-crossLen, 0);
+                        offscreenVideoCtx.lineTo(crossLen, 0);
+                        offscreenVideoCtx.stroke();
+                    }
+
+                    offscreenVideoCtx.restore();
+                }
+            }
+
+            offscreenVideoCtx.restore();
+
+            // Aplicar los mismos ajustes de umbral / fondo / tinte sin tocar la imagen base
+            if (effect.bgMode !== 'none' || effect.tintEnabled) {
+                const imgData = offscreenVideoCtx.getImageData(0, 0, size, size);
+                const data = imgData.data;
+                const tr = parseInt(effect.tintColor.slice(1, 3), 16);
+                const tg = parseInt(effect.tintColor.slice(3, 5), 16);
+                const tb = parseInt(effect.tintColor.slice(5, 7), 16);
+
+                for (let i = 0; i < data.length; i += 4) {
+                    if (data[i + 3] === 0) continue;
+                    const r = data[i];
+                    const g = data[i + 1];
+                    const b = data[i + 2];
+
+                    if (effect.bgMode === 'black') {
+                        const brightness = (r + g + b) / 3;
+                        if (brightness < effect.threshold * 0.5) {
+                            data[i + 3] = 0;
+                        }
+                    } else if (effect.bgMode === 'green') {
+                        if (g > r + effect.threshold && g > b + effect.threshold) {
+                            data[i + 3] = 0;
+                        }
+                    }
+
+                    if (effect.tintEnabled && data[i + 3] > 0) {
+                        const lum = (r * 0.299 + g * 0.587 + b * 0.114) / 255;
+                        data[i] = tr * lum;
+                        data[i + 1] = tg * lum;
+                        data[i + 2] = tb * lum;
+                    }
+                }
+                offscreenVideoCtx.putImageData(imgData, 0, 0);
+            }
+
+            targetCtx.drawImage(offscreenVideoCanvas, 0, 0);
+        }
+
+        // Renderiza las tarjetas de cada efecto de video agregado con su propio botón de eliminar
+        function renderVideoEffectsList() {
+            const listContainer = document.getElementById('video-effects-list');
+            const clearAllBtn = document.getElementById('btn-clear-all-effects');
+            listContainer.innerHTML = '';
+
+            if (blinkState.videoEffects.length === 0) {
+                clearAllBtn.classList.add('hidden');
+                return;
+            }
+
+            clearAllBtn.classList.remove('hidden');
+
+            blinkState.videoEffects.forEach((effect, index) => {
+                const card = document.createElement('div');
+                card.className = 'p-3.5 bg-woneInput rounded-lg border border-woneBorder space-y-3';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between border-b border-woneBorder/70 pb-2">
+                        <span class="text-xs font-semibold text-cyan-300 truncate max-w-[180px]" title="${effect.name}">
+                            Capa #${index + 1}: ${effect.name}
+                        </span>
+                        <button type="button" data-remove-id="${effect.id}" class="btn-remove-effect flex items-center gap-1 px-2 py-1 rounded bg-red-500/15 hover:bg-red-500/30 text-red-400 hover:text-red-300 text-[11px] font-medium transition-colors" title="Eliminar este efecto">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            <span>Eliminar</span>
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="text-xs text-gray-400">Eliminar Fondo:</span>
+                        <select data-prop="bgMode" data-id="${effect.id}" class="effect-control bg-woneCard border border-woneBorder rounded px-2.5 py-1 text-xs text-white">
+                            <option value="black" ${effect.bgMode === 'black' ? 'selected' : ''}>Negro</option>
+                            <option value="green" ${effect.bgMode === 'green' ? 'selected' : ''}>Verde (Chroma)</option>
+                            <option value="none" ${effect.bgMode === 'none' ? 'selected' : ''}>Ninguno (Normal)</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
+                            <input type="checkbox" data-prop="tintEnabled" data-id="${effect.id}" class="effect-control rounded bg-woneCard border-woneBorder text-indigo-500" ${effect.tintEnabled ? 'checked' : ''}>
+                            <span>Teñir Efecto</span>
+                        </label>
+                        <input type="color" data-prop="tintColor" data-id="${effect.id}" value="${effect.tintColor}" class="effect-control w-6 h-6 rounded border-0 bg-transparent cursor-pointer">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-[11px] text-gray-400 mb-1">
+                            <span>Umbral (Fondo):</span>
+                            <span id="thresh-label-${effect.id}">${effect.threshold}</span>
+                        </div>
+                        <input type="range" data-prop="threshold" data-id="${effect.id}" min="5" max="150" value="${effect.threshold}" class="effect-control w-full">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-[11px] text-gray-400 mb-1">
+                            <span>Zoom (Tamaño):</span>
+                            <span id="zoom-label-${effect.id}">${effect.zoom.toFixed(1)}x</span>
+                        </div>
+                        <input type="range" data-prop="zoom" data-id="${effect.id}" min="0.5" max="2.5" step="0.1" value="${effect.zoom}" class="effect-control w-full">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-[11px] text-gray-400 mb-1">
+                            <span>Velocidad:</span>
+                            <span id="speed-label-${effect.id}">${effect.speed.toFixed(1)}x</span>
+                        </div>
+                        <input type="range" data-prop="speed" data-id="${effect.id}" min="0.2" max="3.0" step="0.1" value="${effect.speed}" class="effect-control w-full">
+                    </div>
+                `;
+                listContainer.appendChild(card);
+            });
+
+            lucide.createIcons();
+
+            // Vincular botones individuales de eliminar efecto
+            listContainer.querySelectorAll('.btn-remove-effect').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idToRemove = btn.getAttribute('data-remove-id');
+                    removeVideoEffect(idToRemove);
+                });
+            });
+
+            // Vincular controles de cada efecto
+            listContainer.querySelectorAll('.effect-control').forEach(ctrl => {
+                const eventType = ctrl.type === 'range' || ctrl.type === 'color' ? 'input' : 'change';
+                ctrl.addEventListener(eventType, (e) => {
+                    const id = ctrl.getAttribute('data-id');
+                    const prop = ctrl.getAttribute('data-prop');
+                    const effect = blinkState.videoEffects.find(ef => ef.id === id);
+                    if (!effect) return;
+
+                    if (prop === 'tintEnabled') {
+                        effect.tintEnabled = ctrl.checked;
+                    } else if (prop === 'threshold') {
+                        effect.threshold = parseInt(ctrl.value, 10);
+                        document.getElementById(`thresh-label-${id}`).textContent = effect.threshold;
+                    } else if (prop === 'zoom') {
+                        effect.zoom = parseFloat(ctrl.value);
+                        document.getElementById(`zoom-label-${id}`).textContent = `${effect.zoom.toFixed(1)}x`;
+                    } else if (prop === 'speed') {
+                        effect.speed = parseFloat(ctrl.value);
+                        if (effect.video) {
+                            effect.video.playbackRate = effect.speed;
+                        }
+                        document.getElementById(`speed-label-${id}`).textContent = `${effect.speed.toFixed(1)}x`;
+                    } else {
+                        effect[prop] = ctrl.value;
+                    }
+                    renderMinimapStrip();
+                });
+            });
+        }
+
+        function removeVideoEffect(id) {
+            const idx = blinkState.videoEffects.findIndex(ef => ef.id === id);
+            if (idx === -1) return;
+            const [removed] = blinkState.videoEffects.splice(idx, 1);
+            if (removed.video) {
+                removed.video.pause();
+                removed.video.src = '';
+            }
+            if (removed.url) {
+                URL.revokeObjectURL(removed.url);
+            }
+            renderPresetSelector();
+            renderVideoEffectsList();
+            renderMinimapStrip();
+            showToast('Efecto eliminado. Imagen base intacta en HD', 'info');
+        }
+
+        document.getElementById('btn-clear-all-effects').addEventListener('click', () => {
+            blinkState.videoEffects.forEach(ef => {
+                if (ef.video) {
+                    ef.video.pause();
+                    ef.video.src = '';
+                }
+                if (ef.url) URL.revokeObjectURL(ef.url);
+            });
+            blinkState.videoEffects = [];
+            renderPresetSelector();
+            renderVideoEffectsList();
+            renderMinimapStrip();
+            showToast('Todos los efectos eliminados', 'info');
+        });
+
+        // Renderizar la tira en miniatura debajo de la vista previa para verificar los 30 frames
+        function renderMinimapStrip() {
+            const miniCanvas = document.getElementById('blink-strip-minimap');
+            const mCtx = miniCanvas.getContext('2d');
+            const totalFrames = Math.max(1, Math.min(60, parseInt(document.getElementById('blink-frames').value, 10) || 30));
+            const isBlinkEnabled = document.getElementById('blink-enabled').checked;
+
+            const cellSize = 36;
+            miniCanvas.width = totalFrames * cellSize;
+            miniCanvas.height = cellSize;
+
+            const tempC = document.createElement('canvas');
+            tempC.width = cellSize;
+            tempC.height = cellSize;
+            const tempCtx = tempC.getContext('2d');
+
+            for (let i = 0; i < totalFrames; i++) {
+                renderBlinkFrame(tempCtx, cellSize, i, totalFrames, isBlinkEnabled);
+                mCtx.drawImage(tempC, i * cellSize, 0);
+            }
+        }
+
+        // Bucle de animación en tiempo real para la vista previa
+        const previewCanvas = document.getElementById('blink-preview-canvas');
+        const previewCtx = previewCanvas.getContext('2d');
+        const frameBadge = document.getElementById('blink-frame-badge');
+
+        function animateBlinkPreview(timestamp) {
+            const totalFrames = Math.max(1, Math.min(60, parseInt(document.getElementById('blink-frames').value, 10) || 30));
+            const fps = Math.max(1, Math.min(60, parseInt(document.getElementById('blink-fps').value, 10) || 15));
+            const isBlinkEnabled = document.getElementById('blink-enabled').checked;
+
+            const interval = 1000 / fps;
+            if (timestamp - blinkState.lastTick >= interval) {
+                blinkState.lastTick = timestamp;
+                blinkState.currentFrame = (blinkState.currentFrame + 1) % totalFrames;
+                frameBadge.textContent = `Frame ${blinkState.currentFrame + 1}/${totalFrames}`;
+            }
+
+            renderBlinkFrame(previewCtx, 400, blinkState.currentFrame, totalFrames, isBlinkEnabled);
+            requestAnimationFrame(animateBlinkPreview);
+        }
+
+        // Eventos de carga y controles del Laboratorio Parpadeo
+        document.getElementById('blink-upload').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = async () => {
+                    const hdImg = await enhanceUploadedImageToHD(img);
+                    blinkState.image = hdImg;
+                    blinkState.zoom = 1;
+                    blinkState.offsetX = 0;
+                    blinkState.offsetY = 0;
+                    document.getElementById('blink-zoom').value = 1;
+                    document.getElementById('blink-zoom-label').textContent = '100%';
+                    renderMinimapStrip();
+                    showToast(`Imagen cargada y optimizada a HD (${hdImg.width}x${hdImg.height}px)`, 'success');
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+            e.target.value = '';
+        });
+
+        // Video Chroma Key upload (Soporta agregar uno o varios videos de efecto)
+        document.getElementById('blink-video-upload').addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            if (!files.length) return;
+
+            files.forEach(file => {
+                const url = URL.createObjectURL(file);
+                const vid = document.createElement('video');
+                vid.src = url;
+                vid.loop = true;
+                vid.muted = true;
+                vid.playsInline = true;
+                vid.onloadeddata = () => {
+                    vid.playbackRate = 1.0;
+                    vid.play();
+                    blinkState.videoEffects.push({
+                        id: 'ef_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                        name: file.name,
+                        url: url,
+                        video: vid,
+                        bgMode: 'black',
+                        threshold: 45,
+                        zoom: 1.0,
+                        speed: 1.0,
+                        tintEnabled: false,
+                        tintColor: '#ef4444'
+                    });
+                    renderVideoEffectsList();
+                    renderMinimapStrip();
+                    showToast(`Efecto "${file.name}" añadido en HD`, 'success');
+                };
+            });
+
+            // Limpiar input para permitir volver a subir el mismo archivo si se desea
+            e.target.value = '';
+        });
+
+        // Controles de ajuste en vivo
+        ['blink-frames', 'blink-enabled', 'blink-shape'].forEach(id => {
+            document.getElementById(id).addEventListener('change', () => {
+                blinkState.currentFrame = 0;
+                renderMinimapStrip();
+            });
+        });
+
+        document.getElementById('blink-format').addEventListener('change', (e) => {
+            const btnText = document.getElementById('btn-download-blink-text');
+            if (btnText) {
+                btnText.textContent = e.target.value === 'gif' ? 'Descarga GIF HD (130px xatimg)' : 'Descarga Tira HD';
+            }
+        });
+
+        document.getElementById('blink-zoom').addEventListener('input', (e) => {
+            blinkState.zoom = parseFloat(e.target.value);
+            document.getElementById('blink-zoom-label').textContent = `${Math.round(blinkState.zoom * 100)}%`;
+            renderMinimapStrip();
+        });
+
+        document.getElementById('blink-rotation').addEventListener('change', (e) => {
+            blinkState.rotation = parseInt(e.target.value, 10);
+            renderMinimapStrip();
+        });
+
+        // Cruceta de posición
+        const moveStep = 10;
+        document.getElementById('pos-up').addEventListener('click', () => { blinkState.offsetY -= moveStep; renderMinimapStrip(); });
+        document.getElementById('pos-down').addEventListener('click', () => { blinkState.offsetY += moveStep; renderMinimapStrip(); });
+        document.getElementById('pos-left').addEventListener('click', () => { blinkState.offsetX -= moveStep; renderMinimapStrip(); });
+        document.getElementById('pos-right').addEventListener('click', () => { blinkState.offsetX += moveStep; renderMinimapStrip(); });
+        document.getElementById('pos-reset').addEventListener('click', () => {
+            blinkState.offsetX = 0;
+            blinkState.offsetY = 0;
+            blinkState.zoom = 1;
+            blinkState.rotation = 0;
+            document.getElementById('blink-zoom').value = 1;
+            document.getElementById('blink-zoom-label').textContent = '100%';
+            document.getElementById('blink-rotation').value = '0';
+            renderMinimapStrip();
+        });
+
+        // Arrastre con ratón o dedo sobre el lienzo
+        previewCanvas.addEventListener('mousedown', (e) => {
+            blinkState.isDragging = true;
+            blinkState.dragStartX = e.clientX - blinkState.offsetX;
+            blinkState.dragStartY = e.clientY - blinkState.offsetY;
+        });
+        window.addEventListener('mousemove', (e) => {
+            if (!blinkState.isDragging) return;
+            blinkState.offsetX = e.clientX - blinkState.dragStartX;
+            blinkState.offsetY = e.clientY - blinkState.dragStartY;
+        });
+        window.addEventListener('mouseup', () => {
+            if (blinkState.isDragging) {
+                blinkState.isDragging = false;
+                renderMinimapStrip();
+            }
+        });
+
+        // Touch events para móvil
+        previewCanvas.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 1) {
+                blinkState.isDragging = true;
+                blinkState.dragStartX = e.touches[0].clientX - blinkState.offsetX;
+                blinkState.dragStartY = e.touches[0].clientY - blinkState.offsetY;
+            }
+        }, { passive: true });
+        previewCanvas.addEventListener('touchmove', (e) => {
+            if (!blinkState.isDragging || e.touches.length !== 1) return;
+            blinkState.offsetX = e.touches[0].clientX - blinkState.dragStartX;
+            blinkState.offsetY = e.touches[0].clientY - blinkState.dragStartY;
+        }, { passive: true });
+        previewCanvas.addEventListener('touchend', () => {
+            blinkState.isDragging = false;
+            renderMinimapStrip();
+        });
+
+        // =========================================================================
+        // EXPORTACIÓN EN HD (GIF ANIMADO O TIRA HORIZONTAL DE SPRITES)
+        // =========================================================================
+        function triggerDownload(dataUrl, filename) {
+            const link = document.createElement('a');
+            link.href = dataUrl;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Generar worker inline para gif.js (evita bloqueos CORS en cualquier navegador)
+        async function createGifWorkerUrl() {
+            const response = await fetch('https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.worker.js');
+            const workerCode = await response.text();
+            const blob = new Blob([workerCode], { type: 'application/javascript' });
+            return URL.createObjectURL(blob);
+        }
+
+        // Codificador GIF89a HD con Paleta Adaptativa Exacta (Median-Cut 256 colores reales) + Difuminado Floyd-Steinberg
+        function encodeStandardGif89a(framesImageData, width, height, delayCs) {
+            // 1. Muestrear colores reales de todos los frames para construir una paleta HD personalizada de 256 colores
+            const samples = [];
+            const totalPixels = width * height;
+            const stride = Math.max(1, Math.floor((framesImageData.length * totalPixels) / 28000));
+
+            for (let f = 0; f < framesImageData.length; f++) {
+                const rgba = framesImageData[f].data;
+                for (let p = 0; p < totalPixels; p += stride) {
+                    const i = p * 4;
+                    if (rgba[i + 3] >= 128) {
+                        samples.push([rgba[i], rgba[i + 1], rgba[i + 2]]);
+                    }
+                }
+            }
+
+            // Garantizar negro puro (0) y blanco puro (1) para nitidez extrema
+            const paletteRGB = [[0, 0, 0], [255, 255, 255]];
+
+            if (samples.length > 0) {
+                let boxes = [samples];
+                while (boxes.length < 254) {
+                    let bestIdx = -1;
+                    let maxRange = -1;
+                    let splitChannel = 0;
+
+                    for (let b = 0; b < boxes.length; b++) {
+                        const box = boxes[b];
+                        if (box.length < 2) continue;
+                        let minR = 255, maxR = 0, minG = 255, maxG = 0, minB = 255, maxB = 0;
+                        for (let k = 0; k < box.length; k++) {
+                            const c = box[k];
+                            if (c[0] < minR) minR = c[0]; if (c[0] > maxR) maxR = c[0];
+                            if (c[1] < minG) minG = c[1]; if (c[1] > maxG) maxG = c[1];
+                            if (c[2] < minB) minB = c[2]; if (c[2] > maxB) maxB = c[2];
+                        }
+                        const rR = maxR - minR, rG = maxG - minG, rB = maxB - minB;
+                        const range = Math.max(rR, rG, rB);
+                        if (range > maxRange) {
+                            maxRange = range;
+                            bestIdx = b;
+                            splitChannel = rR >= rG && rR >= rB ? 0 : (rG >= rB ? 1 : 2);
+                        }
+                    }
+
+                    if (bestIdx === -1 || maxRange === 0) break;
+                    const target = boxes[bestIdx];
+                    target.sort((a, b) => a[splitChannel] - b[splitChannel]);
+                    const mid = target.length >> 1;
+                    boxes.splice(bestIdx, 1, target.slice(0, mid), target.slice(mid));
+                }
+
+                for (let b = 0; b < boxes.length && paletteRGB.length < 256; b++) {
+                    const box = boxes[b];
+                    if (!box.length) continue;
+                    let sr = 0, sg = 0, sb = 0;
+                    for (let k = 0; k < box.length; k++) {
+                        sr += box[k][0];
+                        sg += box[k][1];
+                        sb += box[k][2];
+                    }
+                    paletteRGB.push([
+                        Math.round(sr / box.length),
+                        Math.round(sg / box.length),
+                        Math.round(sb / box.length)
+                    ]);
+                }
+            }
+
+            while (paletteRGB.length < 256) {
+                const v = Math.round(((paletteRGB.length % 32) / 31) * 255);
+                paletteRGB.push([v, v, v]);
+            }
+
+            const palette = paletteRGB.map(c => (c[0] << 16) | (c[1] << 8) | c[2]);
+            const palLen = paletteRGB.length;
+
+            // Caché rápido RGB15 -> índice más cercano de la paleta adaptativa
+            const lookup = new Int16Array(32768).fill(-1);
+            function getNearestColorIndex(r, g, b) {
+                const cr = r < 0 ? 0 : (r > 255 ? 255 : (r | 0));
+                const cg = g < 0 ? 0 : (g > 255 ? 255 : (g | 0));
+                const cb = b < 0 ? 0 : (b > 255 ? 255 : (b | 0));
+                const key = ((cr >> 3) << 10) | ((cg >> 3) << 5) | (cb >> 3);
+                let cached = lookup[key];
+                if (cached !== -1) return cached;
+
+                let bestIdx = 0;
+                let bestDist = Infinity;
+                for (let p = 0; p < palLen; p++) {
+                    const pc = paletteRGB[p];
+                    const dr = cr - pc[0];
+                    const dg = cg - pc[1];
+                    const db = cb - pc[2];
+                    // Ponderación perceptual humana para tonos de piel y detalles finos
+                    const dist = dr * dr * 2 + dg * dg * 4 + db * db * 3;
+                    if (dist < bestDist) {
+                        bestDist = dist;
+                        bestIdx = p;
+                        if (dist === 0) break;
+                    }
+                }
+                lookup[key] = bestIdx;
+                return bestIdx;
+            }
+
+            const maxSize = width * height * framesImageData.length * 2 + 65536;
+            const buffer = new Uint8Array(maxSize);
+            const writer = new GifWriter(buffer, width, height, { palette: palette, loop: 0 });
+
+            const indexedPixels = new Uint8Array(totalPixels);
+            const workBuf = new Float32Array(totalPixels * 3);
+
+            for (let f = 0; f < framesImageData.length; f++) {
+                const rgba = framesImageData[f].data;
+                for (let p = 0; p < totalPixels; p++) {
+                    const i4 = p * 4;
+                    const i3 = p * 3;
+                    if (rgba[i4 + 3] < 128) {
+                        workBuf[i3] = 0;
+                        workBuf[i3 + 1] = 0;
+                        workBuf[i3 + 2] = 0;
+                    } else {
+                        workBuf[i3] = rgba[i4];
+                        workBuf[i3 + 1] = rgba[i4 + 1];
+                        workBuf[i3 + 2] = rgba[i4 + 2];
+                    }
+                }
+
+                // Difuminado Floyd-Steinberg controlado (suaviza degradados sin ensuciar bordes nítidos)
+                for (let y = 0; y < height; y++) {
+                    for (let x = 0; x < width; x++) {
+                        const p = y * width + x;
+                        const i3 = p * 3;
+                        const oldR = workBuf[i3];
+                        const oldG = workBuf[i3 + 1];
+                        const oldB = workBuf[i3 + 2];
+
+                        const idx = getNearestColorIndex(oldR, oldG, oldB);
+                        indexedPixels[p] = idx;
+
+                        const chosen = paletteRGB[idx];
+                        const errR = (oldR - chosen[0]) * 0.65;
+                        const errG = (oldG - chosen[1]) * 0.65;
+                        const errB = (oldB - chosen[2]) * 0.65;
+
+                        if (x + 1 < width) {
+                            const n = i3 + 3;
+                            workBuf[n] += errR * (7 / 16);
+                            workBuf[n + 1] += errG * (7 / 16);
+                            workBuf[n + 2] += errB * (7 / 16);
+                        }
+                        if (y + 1 < height) {
+                            if (x > 0) {
+                                const n = (p + width - 1) * 3;
+                                workBuf[n] += errR * (3 / 16);
+                                workBuf[n + 1] += errG * (3 / 16);
+                                workBuf[n + 2] += errB * (3 / 16);
+                            }
+                            const nDown = (p + width) * 3;
+                            workBuf[nDown] += errR * (5 / 16);
+                            workBuf[nDown + 1] += errG * (5 / 16);
+                            workBuf[nDown + 2] += errB * (5 / 16);
+
+                            if (x + 1 < width) {
+                                const n = (p + width + 1) * 3;
+                                workBuf[n] += errR * (1 / 16);
+                                workBuf[n + 1] += errG * (1 / 16);
+                                workBuf[n + 2] += errB * (1 / 16);
+                            }
+                        }
+                    }
+                }
+
+                writer.addFrame(0, 0, width, height, indexedPixels, { delay: delayCs, disposal: 1 });
+            }
+
+            const endPos = writer.end();
+            return new Blob([buffer.subarray(0, endPos)], { type: 'image/gif' });
+        }
+
+        // Exportar Tira / Sprite Sheet en Alta Definición
+        function exportBlinkStripHD() {
+            const totalFrames = Math.max(1, Math.min(60, parseInt(document.getElementById('blink-frames').value, 10) || 30));
+            const size = parseInt(document.getElementById('blink-resolution').value, 10) || 400;
+            const isBlinkEnabled = document.getElementById('blink-enabled').checked;
+
+            const stripCanvas = document.createElement('canvas');
+            stripCanvas.width = size * totalFrames;
+            stripCanvas.height = size;
+            const sCtx = stripCanvas.getContext('2d');
+            sCtx.imageSmoothingEnabled = true;
+            sCtx.imageSmoothingQuality = 'high';
+
+            const frameCanvas = document.createElement('canvas');
+            frameCanvas.width = size;
+            frameCanvas.height = size;
+            const fCtx = frameCanvas.getContext('2d');
+
+            for (let i = 0; i < totalFrames; i++) {
+                renderBlinkFrame(fCtx, size, i, totalFrames, isBlinkEnabled);
+                sCtx.drawImage(frameCanvas, i * size, 0);
+            }
+
+            const filename = totalFrames === 1
+                ? `Wonelux_Estatico_${size}px_HD.png`
+                : `Wonelux_Tira_${totalFrames}f_${size}px_HD.png`;
+
+            triggerDownload(stripCanvas.toDataURL('image/png', 1.0), filename);
+            showToast(`¡Descargado en Alta Definición (${stripCanvas.width}x${size}px)!`, 'success');
+        }
+
+        // Exportar GIF Animado HD
+        async function exportBlinkGifHD() {
+            const totalFrames = Math.max(1, Math.min(60, parseInt(document.getElementById('blink-frames').value, 10) || 30));
+            const fps = Math.max(1, Math.min(60, parseInt(document.getElementById('blink-fps').value, 10) || 15));
+            const requestedSize = parseInt(document.getElementById('blink-resolution').value, 10) || 130;
+            const isBlinkEnabled = document.getElementById('blink-enabled').checked;
+
+            if (totalFrames === 1) {
+                exportBlinkStripHD();
+                return;
+            }
+
+            // Medida oficial exacta de avatar GIF animado en xatimg.com (130x130px o 80x80px) con render HD interno 600px
+            const size = requestedSize <= 80 ? 80 : 130;
+
+            showToast(`Renderizando GIF HD (${size}x${size}px) compatible con xatimg.com...`, 'info');
+
+            try {
+                // Renderizar primero en súper resolución (600px) con realce sutil de nitidez antes de escalar
+                const hdSize = 600;
+                const hdCanvas = document.createElement('canvas');
+                hdCanvas.width = hdSize;
+                hdCanvas.height = hdSize;
+                const hdCtx = hdCanvas.getContext('2d');
+
+                const frameCanvas = document.createElement('canvas');
+                frameCanvas.width = size;
+                frameCanvas.height = size;
+                const fCtx = frameCanvas.getContext('2d', { willReadFrequently: true });
+                fCtx.imageSmoothingEnabled = true;
+                fCtx.imageSmoothingQuality = 'high';
+
+                const delayCs = Math.max(2, Math.round(100 / fps));
+                const framesList = [];
+
+                for (let i = 0; i < totalFrames; i++) {
+                    renderBlinkFrame(hdCtx, hdSize, i, totalFrames, isBlinkEnabled);
+                    fCtx.clearRect(0, 0, size, size);
+                    fCtx.drawImage(hdCanvas, 0, 0, size, size);
+                    applySharpenToContext(fCtx, size, size, 12);
+                    framesList.push(fCtx.getImageData(0, 0, size, size));
+                }
+
+                const gifBlob = encodeStandardGif89a(framesList, size, size, delayCs);
+                const url = URL.createObjectURL(gifBlob);
+                triggerDownload(url, `Wonelux_Parpadeo_${size}px_xatimg.gif`);
+                showToast(`¡GIF Parpadeo HD (${size}x${size}px) compatible con xatimg.com descargado!`, 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Error al renderizar GIF, exportando en Tira HD...', 'error');
+                exportBlinkStripHD();
+            }
+        }
+
+        document.getElementById('btn-download-strip-direct').addEventListener('click', () => {
+            const fmt = document.getElementById('blink-format').value;
+            if (fmt === 'strip') {
+                exportBlinkStripHD();
+            } else {
+                exportBlinkGifHD();
+            }
+        });
+
+        // =========================================================================
+        // MOTOR INDEPENDIENTE: PARPADEOS AVANZADOS (DIRECCIÓN, FORMA Y ROTACIÓN)
+        // =========================================================================
+        const blink2State = {
+            image: null,
+            videoEffects: [],
+            zoom: 1,
+            rotation: 0,
+            offsetX: 0,
+            offsetY: 0,
+            isDragging: false,
+            dragStartX: 0,
+            dragStartY: 0,
+            currentFrame: 0,
+            lastTick: 0
+        };
+
+        function drawAdvancedBlinkOverlay(ctx, size, darkness, style) {
+            if (darkness <= 0) return;
+            ctx.save();
+
+            // Progresión personalizada, lenta y sutil para cada forma de parpadeo
+            const slowBase = Math.pow(darkness, 1.75);
+            const ultraSmooth = slowBase * slowBase * slowBase * (slowBase * (slowBase * 6 - 15) + 10);
+            const gentleSine = 0.5 - 0.5 * Math.cos(Math.PI * slowBase);
+
+            if (style === 'eyelid') {
+                // 1. Cierre de Párpado: descenso y ascenso aterciopelado con velo amplio y suave
+                const p = (ultraSmooth * 0.75) + (gentleSine * 0.25);
+                const h = (size / 2) * p;
+                const feather = size * 0.34 * Math.sin(p * Math.PI);
+
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(0, 0, size, h);
+                ctx.fillRect(0, size - h, size, h);
+
+                if (feather > 0.5) {
+                    const gradTop = ctx.createLinearGradient(0, h, 0, h + feather);
+                    gradTop.addColorStop(0, 'rgba(0,0,0,1)');
+                    gradTop.addColorStop(0.35, 'rgba(0,0,0,0.48)');
+                    gradTop.addColorStop(0.75, 'rgba(0,0,0,0.14)');
+                    gradTop.addColorStop(1, 'rgba(0,0,0,0)');
+                    ctx.fillStyle = gradTop;
+                    ctx.fillRect(0, h, size, feather);
+
+                    const gradBot = ctx.createLinearGradient(0, size - h, 0, size - h - feather);
+                    gradBot.addColorStop(0, 'rgba(0,0,0,1)');
+                    gradBot.addColorStop(0.35, 'rgba(0,0,0,0.48)');
+                    gradBot.addColorStop(0.75, 'rgba(0,0,0,0.14)');
+                    gradBot.addColorStop(1, 'rgba(0,0,0,0)');
+                    ctx.fillStyle = gradBot;
+                    ctx.fillRect(0, size - h - feather, size, feather);
+                }
+            } else if (style === 'iris') {
+                // 2. Iris Circular: cierre concéntrico lento con aura radial envolvente
+                const p = Math.pow(gentleSine, 1.2);
+                const maxRadius = size * 0.85;
+                const openRadius = Math.max(0, maxRadius * (1 - p));
+                const softEdge = size * 0.32 * Math.sin(p * Math.PI);
+
+                if (openRadius <= 0.5) {
+                    ctx.fillStyle = '#000000';
+                    ctx.fillRect(0, 0, size, size);
+                } else {
+                    const grad = ctx.createRadialGradient(
+                        size / 2, size / 2, Math.max(0, openRadius - softEdge),
+                        size / 2, size / 2, openRadius + softEdge
+                    );
+                    grad.addColorStop(0, 'rgba(0,0,0,0)');
+                    grad.addColorStop(0.4, 'rgba(0,0,0,0.35)');
+                    grad.addColorStop(0.8, 'rgba(0,0,0,0.78)');
+                    grad.addColorStop(1, 'rgba(0,0,0,1)');
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, size, size);
+                }
+            } else if (style === 'rotation') {
+                // 3. Rotación / Aspas Giratorias: giro pausado con estela translúcida sutil
+                const p = Math.pow(ultraSmooth, 1.15);
+                const angleOffset = p * Math.PI * 0.45;
+                const sweep = (Math.PI / 2) * p;
+                const trail = (Math.PI / 3) * Math.sin(p * Math.PI);
+                const radius = size * 0.9;
+
+                for (let b = 0; b < 4; b++) {
+                    const startA = angleOffset + (b * Math.PI) / 2;
+                    ctx.fillStyle = '#000000';
+                    ctx.beginPath();
+                    ctx.moveTo(size / 2, size / 2);
+                    ctx.arc(size / 2, size / 2, radius, startA, startA + sweep);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    if (trail > 0.01 && p < 0.99) {
+                        ctx.fillStyle = `rgba(0, 0, 0, ${(0.20 * Math.sin(p * Math.PI)).toFixed(3)})`;
+                        ctx.beginPath();
+                        ctx.moveTo(size / 2, size / 2);
+                        ctx.arc(size / 2, size / 2, radius, startA - trail * 0.75, startA + sweep + trail);
+                        ctx.closePath();
+                        ctx.fill();
+                    }
+                }
+            } else if (style === 'diagonal') {
+                // 4. Barrido Diagonal: deslizamiento oblicuo lento con neblina degradada
+                const p = (ultraSmooth * 0.7) + (gentleSine * 0.3);
+                ctx.translate(size / 2, size / 2);
+                ctx.rotate(Math.PI / 4);
+                const diagSize = size * 1.5;
+                const h = (diagSize / 2) * p;
+                const feather = size * 0.34 * Math.sin(p * Math.PI);
+
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(-diagSize / 2, -diagSize / 2, diagSize, h);
+                ctx.fillRect(-diagSize / 2, diagSize / 2 - h, diagSize, h);
+
+                if (feather > 0.5) {
+                    const gradTop = ctx.createLinearGradient(0, -diagSize / 2 + h, 0, -diagSize / 2 + h + feather);
+                    gradTop.addColorStop(0, 'rgba(0,0,0,1)');
+                    gradTop.addColorStop(0.45, 'rgba(0,0,0,0.40)');
+                    gradTop.addColorStop(1, 'rgba(0,0,0,0)');
+                    ctx.fillStyle = gradTop;
+                    ctx.fillRect(-diagSize / 2, -diagSize / 2 + h, diagSize, feather);
+
+                    const gradBot = ctx.createLinearGradient(0, diagSize / 2 - h, 0, diagSize / 2 - h - feather);
+                    gradBot.addColorStop(0, 'rgba(0,0,0,1)');
+                    gradBot.addColorStop(0.45, 'rgba(0,0,0,0.40)');
+                    gradBot.addColorStop(1, 'rgba(0,0,0,0)');
+                    ctx.fillStyle = gradBot;
+                    ctx.fillRect(-diagSize / 2, diagSize / 2 - h - feather, diagSize, feather);
+                }
+            } else if (style === 'curtains') {
+                // 5. Cortinas Laterales: cierre teatral lento con sombra suave en los bordes
+                const p = (ultraSmooth * 0.75) + (gentleSine * 0.25);
+                const w = (size / 2) * p;
+                const feather = size * 0.34 * Math.sin(p * Math.PI);
+
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(0, 0, w, size);
+                ctx.fillRect(size - w, 0, w, size);
+
+                if (feather > 0.5) {
+                    const gradLeft = ctx.createLinearGradient(w, 0, w + feather, 0);
+                    gradLeft.addColorStop(0, 'rgba(0,0,0,1)');
+                    gradLeft.addColorStop(0.35, 'rgba(0,0,0,0.48)');
+                    gradLeft.addColorStop(0.75, 'rgba(0,0,0,0.14)');
+                    gradLeft.addColorStop(1, 'rgba(0,0,0,0)');
+                    ctx.fillStyle = gradLeft;
+                    ctx.fillRect(w, 0, feather, size);
+
+                    const gradRight = ctx.createLinearGradient(size - w, 0, size - w - feather, 0);
+                    gradRight.addColorStop(0, 'rgba(0,0,0,1)');
+                    gradRight.addColorStop(0.35, 'rgba(0,0,0,0.48)');
+                    gradRight.addColorStop(0.75, 'rgba(0,0,0,0.14)');
+                    gradRight.addColorStop(1, 'rgba(0,0,0,0)');
+                    ctx.fillStyle = gradRight;
+                    ctx.fillRect(size - w - feather, 0, feather, size);
+                }
+            } else if (style === 'diamond') {
+                // 6. Rombo / Diamante Central: contracción geométrica lenta con doble halo difuso
+                const p = Math.pow(gentleSine, 1.25);
+                const half = size / 2;
+                const inner = half * (1 - p);
+                const haloOuter = size * 0.22 * Math.sin(p * Math.PI);
+                const haloInner = size * 0.10 * Math.sin(p * Math.PI);
+
+                ctx.fillStyle = '#000000';
+                ctx.beginPath();
+                ctx.rect(0, 0, size, size);
+                if (inner > 0.5) {
+                    const r = inner * 2.02;
+                    ctx.moveTo(half, half - r);
+                    ctx.lineTo(half - r, half);
+                    ctx.lineTo(half, half + r);
+                    ctx.lineTo(half + r, half);
+                    ctx.closePath();
+                }
+                ctx.fill();
+
+                if (inner > 0.5 && haloOuter > 0.5) {
+                    const r = inner * 2.02;
+                    ctx.strokeStyle = `rgba(0, 0, 0, ${(0.22 * Math.sin(p * Math.PI)).toFixed(3)})`;
+                    ctx.lineWidth = haloOuter;
+                    ctx.beginPath();
+                    ctx.moveTo(half, half - r);
+                    ctx.lineTo(half - r, half);
+                    ctx.lineTo(half, half + r);
+                    ctx.lineTo(half + r, half);
+                    ctx.closePath();
+                    ctx.stroke();
+
+                    ctx.strokeStyle = `rgba(0, 0, 0, ${(0.35 * Math.sin(p * Math.PI)).toFixed(3)})`;
+                    ctx.lineWidth = haloInner;
+                    ctx.stroke();
+                }
+            } else if (style === 'blinds') {
+                // 7. Persianas Horizontales: cierre escalonado pausado y difuminado por lámina
+                const p = ultraSmooth;
+                const slats = 6;
+                const slatH = size / slats;
+                const feather = slatH * 0.55 * Math.sin(p * Math.PI);
+
+                for (let s = 0; s < slats; s++) {
+                    const localP = Math.min(1, Math.max(0, (p * 1.12) - (s * 0.022)));
+                    const h = slatH * localP;
+                    ctx.fillStyle = '#000000';
+                    ctx.fillRect(0, s * slatH, size, h);
+
+                    if (feather > 0.3 && localP < 0.99) {
+                        const grad = ctx.createLinearGradient(0, s * slatH + h, 0, s * slatH + h + feather);
+                        grad.addColorStop(0, 'rgba(0,0,0,0.75)');
+                        grad.addColorStop(0.5, 'rgba(0,0,0,0.28)');
+                        grad.addColorStop(1, 'rgba(0,0,0,0)');
+                        ctx.fillStyle = grad;
+                        ctx.fillRect(0, s * slatH + h, size, feather);
+                    }
+                }
+            } else if (style === 'flash') {
+                // 8. Destello Blanco (Flash Suave): resplandor progresivo delicado sin golpe brusco
+                const p = Math.pow(gentleSine, 1.45);
+                ctx.fillStyle = `rgba(255, 255, 255, ${(p * 0.92).toFixed(4)})`;
+                ctx.fillRect(0, 0, size, size);
+            } else if (style === 'ripples') {
+                // 9. Ondas / Círculos Concéntricos: anillos suaves que emergen y se funden como ondas en el agua
+                const p = (ultraSmooth * 0.65) + (gentleSine * 0.35);
+                const rings = 4;
+                const maxR = size * 0.78;
+                const bandSpacing = maxR / rings;
+
+                for (let r = 0; r < rings; r++) {
+                    const ringDelay = r * 0.08;
+                    const localP = Math.min(1, Math.max(0, (p * 1.24) - ringDelay));
+                    if (localP <= 0.005) continue;
+
+                    const centerR = maxR - (r * bandSpacing) - (bandSpacing * 0.5);
+                    const thickness = bandSpacing * 1.25 * localP;
+                    const innerR = Math.max(0, centerR - thickness * 0.65);
+                    const outerR = centerR + thickness * 0.65;
+
+                    const grad = ctx.createRadialGradient(
+                        size / 2, size / 2, innerR,
+                        size / 2, size / 2, outerR
+                    );
+                    const peakAlpha = Math.min(1, localP * 1.15);
+                    grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+                    grad.addColorStop(0.35, `rgba(0, 0, 0, ${(peakAlpha * 0.65).toFixed(3)})`);
+                    grad.addColorStop(0.5, `rgba(0, 0, 0, ${peakAlpha.toFixed(3)})`);
+                    grad.addColorStop(0.65, `rgba(0, 0, 0, ${(peakAlpha * 0.65).toFixed(3)})`);
+                    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(size / 2, size / 2, outerR, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Velo final sutil para asegurar cierre completo al máximo de la curva
+                if (p > 0.78) {
+                    const fillAlpha = (p - 0.78) / 0.22;
+                    ctx.fillStyle = `rgba(0, 0, 0, ${fillAlpha.toFixed(3)})`;
+                    ctx.fillRect(0, 0, size, size);
+                }
+            } else if (style === 'vblinds') {
+                // 10. Persianas Verticales: barrido lateral pausado con borde difuminado suave
+                const p = ultraSmooth;
+                const slats = 6;
+                const slatW = size / slats;
+                const feather = slatW * 0.55 * Math.sin(p * Math.PI);
+
+                for (let s = 0; s < slats; s++) {
+                    const localP = Math.min(1, Math.max(0, (p * 1.12) - (s * 0.022)));
+                    const w = slatW * localP;
+                    ctx.fillStyle = '#000000';
+                    ctx.fillRect(s * slatW, 0, w, size);
+
+                    if (feather > 0.3 && localP < 0.99) {
+                        const grad = ctx.createLinearGradient(s * slatW + w, 0, s * slatW + w + feather, 0);
+                        grad.addColorStop(0, 'rgba(0,0,0,0.75)');
+                        grad.addColorStop(0.5, 'rgba(0,0,0,0.28)');
+                        grad.addColorStop(1, 'rgba(0,0,0,0)');
+                        ctx.fillStyle = grad;
+                        ctx.fillRect(s * slatW + w, 0, feather, size);
+                    }
+                }
+            }
+
+            ctx.restore();
+        }
+
+        async function seekVideos2ToFrame(frameIndex, fps) {
+            const videoEffects = blink2State.videoEffects.filter(ef => ef.video && ef.video.duration);
+            if (videoEffects.length === 0) return;
+
+            await Promise.all(videoEffects.map(ef => new Promise(resolve => {
+                const targetTime = ((frameIndex / fps) * ef.speed) % ef.video.duration;
+                if (Math.abs(ef.video.currentTime - targetTime) < 0.01) {
+                    resolve();
+                    return;
+                }
+                const onSeeked = () => {
+                    ef.video.removeEventListener('seeked', onSeeked);
+                    resolve();
+                };
+                ef.video.addEventListener('seeked', onSeeked);
+                ef.video.currentTime = targetTime;
+            })));
+        }
+
+        function renderBlink2Frame(ctx, size, frameIndex, totalFrames, isBlinkEnabled) {
+            ctx.save();
+            ctx.clearRect(0, 0, size, size);
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+
+            const shape = document.getElementById('blink2-shape').value;
+            ctx.beginPath();
+            if (shape === 'circle') {
+                ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+            } else if (shape === 'rounded') {
+                const r = size * 0.16;
+                ctx.roundRect(0, 0, size, size, r);
+            } else {
+                ctx.rect(0, 0, size, size);
+            }
+            ctx.clip();
+
+            // Imagen base
+            if (blink2State.image) {
+                const img = blink2State.image;
+                const scaleFactor = size / 400;
+                ctx.save();
+                ctx.translate(size / 2 + blink2State.offsetX * scaleFactor, size / 2 + blink2State.offsetY * scaleFactor);
+                ctx.rotate((blink2State.rotation * Math.PI) / 180);
+                ctx.scale(blink2State.zoom, blink2State.zoom);
+
+                const baseScale = Math.max(size / img.width, size / img.height);
+                const drawW = img.width * baseScale;
+                const drawH = img.height * baseScale;
+                ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+                ctx.restore();
+            }
+
+            // Parpadeo geométrico / direccional respetando la Curva Wonelux
+            if (isBlinkEnabled && totalFrames > 1) {
+                const darkness = getBlinkDarkness(frameIndex, totalFrames);
+                const style = document.getElementById('blink2-style').value;
+                drawAdvancedBlinkOverlay(ctx, size, darkness, style);
+            }
+
+            // Capas de efectos
+            if (blink2State.videoEffects && blink2State.videoEffects.length > 0) {
+                blink2State.videoEffects.forEach(effect => {
+                    if (effect.presetKey) {
+                        drawPresetEffectOverlay(ctx, size, frameIndex, totalFrames, effect);
+                    } else if (effect.video && effect.video.readyState >= 2) {
+                        drawChromaVideoOverlay(ctx, size, effect);
+                    }
+                });
+            }
+
+            ctx.restore();
+        }
+
+        function renderPreset2Selector() {
+            const container = document.getElementById('preset2-effects-selector');
+            if (!container) return;
+            container.innerHTML = '';
+
+            PRESET_CATALOG.forEach(preset => {
+                const isActive = blink2State.videoEffects.some(ef => ef.presetKey === preset.key);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `flex items-center justify-between px-2.5 py-2 rounded-lg border text-[11px] font-medium transition-all text-left ${
+                    isActive
+                        ? 'bg-sky-500/20 border-sky-400 text-white'
+                        : 'bg-woneInput border-woneBorder text-gray-300 hover:border-gray-600 hover:text-white'
+                }`;
+                btn.innerHTML = `
+                    <span class="truncate pr-1">${preset.name}</span>
+                    <span class="w-2 h-2 rounded-full shrink-0 ${isActive ? 'bg-sky-400 shadow-[0_0_8px_#38bdf8]' : 'bg-gray-600'}"></span>
+                `;
+                btn.addEventListener('click', () => {
+                    const existing = blink2State.videoEffects.find(ef => ef.presetKey === preset.key);
+                    if (existing) {
+                        removeVideo2Effect(existing.id);
+                    } else {
+                        blink2State.videoEffects.push({
+                            id: 'preset2_' + preset.key + '_' + Date.now(),
+                            presetKey: preset.key,
+                            name: preset.name,
+                            bgMode: 'black',
+                            threshold: 35,
+                            zoom: 1.0,
+                            speed: 1.0,
+                            tintEnabled: false,
+                            tintColor: preset.defaultTint
+                        });
+                        renderPreset2Selector();
+                        renderVideo2EffectsList();
+                        renderMinimap2Strip();
+                        showToast(`Efecto "${preset.name}" activado en HD`, 'success');
+                    }
+                });
+                container.appendChild(btn);
+            });
+        }
+
+        function renderVideo2EffectsList() {
+            const listContainer = document.getElementById('video2-effects-list');
+            const clearAllBtn = document.getElementById('btn2-clear-all-effects');
+            listContainer.innerHTML = '';
+
+            if (blink2State.videoEffects.length === 0) {
+                clearAllBtn.classList.add('hidden');
+                return;
+            }
+
+            clearAllBtn.classList.remove('hidden');
+
+            blink2State.videoEffects.forEach((effect, index) => {
+                const card = document.createElement('div');
+                card.className = 'p-3.5 bg-woneInput rounded-lg border border-woneBorder space-y-3';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between border-b border-woneBorder/70 pb-2">
+                        <span class="text-xs font-semibold text-sky-300 truncate max-w-[180px]" title="${effect.name}">
+                            Capa #${index + 1}: ${effect.name}
+                        </span>
+                        <button type="button" data-remove-id="${effect.id}" class="btn2-remove-effect flex items-center gap-1 px-2 py-1 rounded bg-red-500/15 hover:bg-red-500/30 text-red-400 hover:text-red-300 text-[11px] font-medium transition-colors">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            <span>Eliminar</span>
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="text-xs text-gray-400">Eliminar Fondo:</span>
+                        <select data-prop="bgMode" data-id="${effect.id}" class="effect2-control bg-woneCard border border-woneBorder rounded px-2.5 py-1 text-xs text-white">
+                            <option value="black" ${effect.bgMode === 'black' ? 'selected' : ''}>Negro</option>
+                            <option value="green" ${effect.bgMode === 'green' ? 'selected' : ''}>Verde (Chroma)</option>
+                            <option value="none" ${effect.bgMode === 'none' ? 'selected' : ''}>Ninguno (Normal)</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
+                            <input type="checkbox" data-prop="tintEnabled" data-id="${effect.id}" class="effect2-control rounded bg-woneCard border-woneBorder text-purple-500" ${effect.tintEnabled ? 'checked' : ''}>
+                            <span>Teñir Efecto</span>
+                        </label>
+                        <input type="color" data-prop="tintColor" data-id="${effect.id}" value="${effect.tintColor}" class="effect2-control w-6 h-6 rounded border-0 bg-transparent cursor-pointer">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-[11px] text-gray-400 mb-1">
+                            <span>Umbral (Fondo):</span>
+                            <span id="thresh2-label-${effect.id}">${effect.threshold}</span>
+                        </div>
+                        <input type="range" data-prop="threshold" data-id="${effect.id}" min="5" max="150" value="${effect.threshold}" class="effect2-control w-full">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-[11px] text-gray-400 mb-1">
+                            <span>Zoom (Tamaño):</span>
+                            <span id="zoom2-label-${effect.id}">${effect.zoom.toFixed(1)}x</span>
+                        </div>
+                        <input type="range" data-prop="zoom" data-id="${effect.id}" min="0.5" max="2.5" step="0.1" value="${effect.zoom}" class="effect2-control w-full">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-[11px] text-gray-400 mb-1">
+                            <span>Velocidad:</span>
+                            <span id="speed2-label-${effect.id}">${effect.speed.toFixed(1)}x</span>
+                        </div>
+                        <input type="range" data-prop="speed" data-id="${effect.id}" min="0.2" max="3.0" step="0.1" value="${effect.speed}" class="effect2-control w-full">
+                    </div>
+                `;
+                listContainer.appendChild(card);
+            });
+
+            lucide.createIcons();
+
+            listContainer.querySelectorAll('.btn2-remove-effect').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    removeVideo2Effect(btn.getAttribute('data-remove-id'));
+                });
+            });
+
+            listContainer.querySelectorAll('.effect2-control').forEach(ctrl => {
+                const eventType = ctrl.type === 'range' || ctrl.type === 'color' ? 'input' : 'change';
+                ctrl.addEventListener(eventType, () => {
+                    const id = ctrl.getAttribute('data-id');
+                    const prop = ctrl.getAttribute('data-prop');
+                    const effect = blink2State.videoEffects.find(ef => ef.id === id);
+                    if (!effect) return;
+
+                    if (prop === 'tintEnabled') {
+                        effect.tintEnabled = ctrl.checked;
+                    } else if (prop === 'threshold') {
+                        effect.threshold = parseInt(ctrl.value, 10);
+                        document.getElementById(`thresh2-label-${id}`).textContent = effect.threshold;
+                    } else if (prop === 'zoom') {
+                        effect.zoom = parseFloat(ctrl.value);
+                        document.getElementById(`zoom2-label-${id}`).textContent = `${effect.zoom.toFixed(1)}x`;
+                    } else if (prop === 'speed') {
+                        effect.speed = parseFloat(ctrl.value);
+                        if (effect.video) effect.video.playbackRate = effect.speed;
+                        document.getElementById(`speed2-label-${id}`).textContent = `${effect.speed.toFixed(1)}x`;
+                    } else {
+                        effect[prop] = ctrl.value;
+                    }
+                    renderMinimap2Strip();
+                });
+            });
+        }
+
+        function removeVideo2Effect(id) {
+            const idx = blink2State.videoEffects.findIndex(ef => ef.id === id);
+            if (idx === -1) return;
+            const [removed] = blink2State.videoEffects.splice(idx, 1);
+            if (removed.video) {
+                removed.video.pause();
+                removed.video.src = '';
+            }
+            if (removed.url) URL.revokeObjectURL(removed.url);
+            renderPreset2Selector();
+            renderVideo2EffectsList();
+            renderMinimap2Strip();
+            showToast('Efecto eliminado', 'info');
+        }
+
+        document.getElementById('btn2-clear-all-effects').addEventListener('click', () => {
+            blink2State.videoEffects.forEach(ef => {
+                if (ef.video) { ef.video.pause(); ef.video.src = ''; }
+                if (ef.url) URL.revokeObjectURL(ef.url);
+            });
+            blink2State.videoEffects = [];
+            renderPreset2Selector();
+            renderVideo2EffectsList();
+            renderMinimap2Strip();
+            showToast('Todos los efectos eliminados', 'info');
+        });
+
+        function renderMinimap2Strip() {
+            const miniCanvas = document.getElementById('blink2-strip-minimap');
+            const mCtx = miniCanvas.getContext('2d');
+            const totalFrames = Math.max(1, Math.min(60, parseInt(document.getElementById('blink2-frames').value, 10) || 30));
+            const isBlinkEnabled = document.getElementById('blink2-enabled').checked;
+
+            const cellSize = 36;
+            miniCanvas.width = totalFrames * cellSize;
+            miniCanvas.height = cellSize;
+
+            const tempC = document.createElement('canvas');
+            tempC.width = cellSize;
+            tempC.height = cellSize;
+            const tempCtx = tempC.getContext('2d');
+
+            for (let i = 0; i < totalFrames; i++) {
+                renderBlink2Frame(tempCtx, cellSize, i, totalFrames, isBlinkEnabled);
+                mCtx.drawImage(tempC, i * cellSize, 0);
+            }
+        }
+
+        const preview2Canvas = document.getElementById('blink2-preview-canvas');
+        const preview2Ctx = preview2Canvas.getContext('2d');
+        const frame2Badge = document.getElementById('blink2-frame-badge');
+
+        function animateBlink2Preview(timestamp) {
+            const totalFrames = Math.max(1, Math.min(60, parseInt(document.getElementById('blink2-frames').value, 10) || 30));
+            const fps = Math.max(1, Math.min(60, parseInt(document.getElementById('blink2-fps').value, 10) || 15));
+            const isBlinkEnabled = document.getElementById('blink2-enabled').checked;
+
+            const interval = 1000 / fps;
+            if (timestamp - blink2State.lastTick >= interval) {
+                blink2State.lastTick = timestamp;
+                blink2State.currentFrame = (blink2State.currentFrame + 1) % totalFrames;
+                frame2Badge.textContent = `Frame ${blink2State.currentFrame + 1}/${totalFrames}`;
+            }
+
+            renderBlink2Frame(preview2Ctx, 400, blink2State.currentFrame, totalFrames, isBlinkEnabled);
+            requestAnimationFrame(animateBlink2Preview);
+        }
+
+        document.getElementById('blink2-upload').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = async () => {
+                    const hdImg = await enhanceUploadedImageToHD(img);
+                    blink2State.image = hdImg;
+                    blink2State.zoom = 1;
+                    blink2State.offsetX = 0;
+                    blink2State.offsetY = 0;
+                    document.getElementById('blink2-zoom').value = 1;
+                    document.getElementById('blink2-zoom-label').textContent = '100%';
+                    renderMinimap2Strip();
+                    showToast(`Imagen cargada en HD (${hdImg.width}x${hdImg.height}px)`, 'success');
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+            e.target.value = '';
+        });
+
+        document.getElementById('blink2-video-upload').addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            if (!files.length) return;
+            files.forEach(file => {
+                const url = URL.createObjectURL(file);
+                const vid = document.createElement('video');
+                vid.src = url;
+                vid.loop = true;
+                vid.muted = true;
+                vid.playsInline = true;
+                vid.onloadeddata = () => {
+                    vid.playbackRate = 1.0;
+                    vid.play();
+                    blink2State.videoEffects.push({
+                        id: 'ef2_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                        name: file.name,
+                        url: url,
+                        video: vid,
+                        bgMode: 'black',
+                        threshold: 45,
+                        zoom: 1.0,
+                        speed: 1.0,
+                        tintEnabled: false,
+                        tintColor: '#ef4444'
+                    });
+                    renderVideo2EffectsList();
+                    renderMinimap2Strip();
+                    showToast(`Efecto "${file.name}" añadido en HD`, 'success');
+                };
+            });
+            e.target.value = '';
+        });
+
+        ['blink2-frames', 'blink2-enabled', 'blink2-shape', 'blink2-style'].forEach(id => {
+            document.getElementById(id).addEventListener('change', () => {
+                blink2State.currentFrame = 0;
+                renderMinimap2Strip();
+            });
+        });
+
+        document.getElementById('blink2-format').addEventListener('change', (e) => {
+            const btnText = document.getElementById('btn2-download-blink-text');
+            if (btnText) {
+                btnText.textContent = e.target.value === 'gif' ? 'Descargar GIF HD (130px xatimg)' : 'Descargar Tira de Imágenes';
+            }
+        });
+
+        document.getElementById('blink2-zoom').addEventListener('input', (e) => {
+            blink2State.zoom = parseFloat(e.target.value);
+            document.getElementById('blink2-zoom-label').textContent = `${Math.round(blink2State.zoom * 100)}%`;
+            renderMinimap2Strip();
+        });
+
+        document.getElementById('blink2-rotation').addEventListener('change', (e) => {
+            blink2State.rotation = parseInt(e.target.value, 10);
+            renderMinimap2Strip();
+        });
+
+        document.getElementById('pos2-up').addEventListener('click', () => { blink2State.offsetY -= moveStep; renderMinimap2Strip(); });
+        document.getElementById('pos2-down').addEventListener('click', () => { blink2State.offsetY += moveStep; renderMinimap2Strip(); });
+        document.getElementById('pos2-left').addEventListener('click', () => { blink2State.offsetX -= moveStep; renderMinimap2Strip(); });
+        document.getElementById('pos2-right').addEventListener('click', () => { blink2State.offsetX += moveStep; renderMinimap2Strip(); });
+        document.getElementById('pos2-reset').addEventListener('click', () => {
+            blink2State.offsetX = 0;
+            blink2State.offsetY = 0;
+            blink2State.zoom = 1;
+            blink2State.rotation = 0;
+            document.getElementById('blink2-zoom').value = 1;
+            document.getElementById('blink2-zoom-label').textContent = '100%';
+            document.getElementById('blink2-rotation').value = '0';
+            renderMinimap2Strip();
+        });
+
+        preview2Canvas.addEventListener('mousedown', (e) => {
+            blink2State.isDragging = true;
+            blink2State.dragStartX = e.clientX - blink2State.offsetX;
+            blink2State.dragStartY = e.clientY - blink2State.offsetY;
+        });
+        window.addEventListener('mousemove', (e) => {
+            if (!blink2State.isDragging) return;
+            blink2State.offsetX = e.clientX - blink2State.dragStartX;
+            blink2State.offsetY = e.clientY - blink2State.dragStartY;
+        });
+        window.addEventListener('mouseup', () => {
+            if (blink2State.isDragging) {
+                blink2State.isDragging = false;
+                renderMinimap2Strip();
+            }
+        });
+
+        preview2Canvas.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 1) {
+                blink2State.isDragging = true;
+                blink2State.dragStartX = e.touches[0].clientX - blink2State.offsetX;
+                blink2State.dragStartY = e.touches[0].clientY - blink2State.offsetY;
+            }
+        }, { passive: true });
+        preview2Canvas.addEventListener('touchmove', (e) => {
+            if (!blink2State.isDragging || e.touches.length !== 1) return;
+            blink2State.offsetX = e.touches[0].clientX - blink2State.dragStartX;
+            blink2State.offsetY = e.touches[0].clientY - blink2State.dragStartY;
+        }, { passive: true });
+        preview2Canvas.addEventListener('touchend', () => {
+            blink2State.isDragging = false;
+            renderMinimap2Strip();
+        });
+
+        async function exportBlink2StripHD() {
+            const totalFrames = Math.max(1, Math.min(60, parseInt(document.getElementById('blink2-frames').value, 10) || 30));
+            const fps = Math.max(1, Math.min(60, parseInt(document.getElementById('blink2-fps').value, 10) || 15));
+            const size = parseInt(document.getElementById('blink2-resolution').value, 10) || 400;
+            const isBlinkEnabled = document.getElementById('blink2-enabled').checked;
+            const style = document.getElementById('blink2-style').value;
+
+            const stripCanvas = document.createElement('canvas');
+            stripCanvas.width = size * totalFrames;
+            stripCanvas.height = size;
+            const sCtx = stripCanvas.getContext('2d');
+            sCtx.imageSmoothingEnabled = true;
+            sCtx.imageSmoothingQuality = 'high';
+
+            const frameCanvas = document.createElement('canvas');
+            frameCanvas.width = size;
+            frameCanvas.height = size;
+            const fCtx = frameCanvas.getContext('2d');
+
+            const hasVideos = blink2State.videoEffects.some(ef => ef.video);
+            if (hasVideos) {
+                showToast('Sincronizando cuadros de video en HD...', 'info');
+                blink2State.videoEffects.forEach(ef => { if (ef.video) ef.video.pause(); });
+            }
+
+            for (let i = 0; i < totalFrames; i++) {
+                if (hasVideos) await seekVideos2ToFrame(i, fps);
+                renderBlink2Frame(fCtx, size, i, totalFrames, isBlinkEnabled);
+                sCtx.drawImage(frameCanvas, i * size, 0);
+            }
+
+            if (hasVideos) {
+                blink2State.videoEffects.forEach(ef => { if (ef.video) ef.video.play(); });
+            }
+
+            const filename = totalFrames === 1
+                ? `Wonelux_Estatico_${size}px_HD.png`
+                : `Wonelux_Parpadeo_${style}_${totalFrames}f_${size}px_HD.png`;
+
+            triggerDownload(stripCanvas.toDataURL('image/png', 1.0), filename);
+            showToast(`¡Descargado en Alta Definición (${stripCanvas.width}x${size}px)!`, 'success');
+        }
+
+        async function exportBlink2GifHD() {
+            const totalFrames = Math.max(1, Math.min(60, parseInt(document.getElementById('blink2-frames').value, 10) || 30));
+            const fps = Math.max(1, Math.min(60, parseInt(document.getElementById('blink2-fps').value, 10) || 15));
+            const requestedSize = parseInt(document.getElementById('blink2-resolution').value, 10) || 130;
+            const isBlinkEnabled = document.getElementById('blink2-enabled').checked;
+            const style = document.getElementById('blink2-style').value;
+
+            if (totalFrames === 1) {
+                await exportBlink2StripHD();
+                return;
+            }
+
+            // Medida oficial exacta de avatar GIF animado en xatimg.com (130x130px o 80x80px) con render HD interno 600px
+            const size = requestedSize <= 80 ? 80 : 130;
+            showToast(`Renderizando GIF HD (${size}x${size}px) compatible con xatimg.com...`, 'info');
+
+            const hasVideos = blink2State.videoEffects.some(ef => ef.video);
+            if (hasVideos) {
+                blink2State.videoEffects.forEach(ef => { if (ef.video) ef.video.pause(); });
+            }
+
+            try {
+                const hdSize = 600;
+                const hdCanvas = document.createElement('canvas');
+                hdCanvas.width = hdSize;
+                hdCanvas.height = hdSize;
+                const hdCtx = hdCanvas.getContext('2d');
+
+                const frameCanvas = document.createElement('canvas');
+                frameCanvas.width = size;
+                frameCanvas.height = size;
+                const fCtx = frameCanvas.getContext('2d', { willReadFrequently: true });
+                fCtx.imageSmoothingEnabled = true;
+                fCtx.imageSmoothingQuality = 'high';
+
+                const delayCs = Math.max(2, Math.round(100 / fps));
+                const framesList = [];
+
+                for (let i = 0; i < totalFrames; i++) {
+                    if (hasVideos) await seekVideos2ToFrame(i, fps);
+                    renderBlink2Frame(hdCtx, hdSize, i, totalFrames, isBlinkEnabled);
+                    fCtx.clearRect(0, 0, size, size);
+                    fCtx.drawImage(hdCanvas, 0, 0, size, size);
+                    applySharpenToContext(fCtx, size, size, 12);
+                    framesList.push(fCtx.getImageData(0, 0, size, size));
+                }
+
+                const gifBlob = encodeStandardGif89a(framesList, size, size, delayCs);
+                const url = URL.createObjectURL(gifBlob);
+                triggerDownload(url, `Wonelux_Parpadeo_${style}_${size}px_xatimg.gif`);
+                showToast(`¡GIF Parpadeo HD (${size}x${size}px) compatible con xatimg.com descargado!`, 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Error al renderizar GIF, exportando en Tira HD...', 'error');
+                await exportBlink2StripHD();
+            } finally {
+                if (hasVideos) {
+                    blink2State.videoEffects.forEach(ef => { if (ef.video) ef.video.play(); });
+                }
+            }
+        }
+
+        document.getElementById('btn2-download-strip-direct').addEventListener('click', () => {
+            const fmt = document.getElementById('blink2-format').value;
+            if (fmt === 'strip') {
+                exportBlink2StripHD();
+            } else {
+                exportBlink2GifHD();
+            }
+        });
+
+        // =========================================================================
+        // HERRAMIENTA 1: MEJORAR CALIDAD DE IMAGEN HD
+        // =========================================================================
+        let enhanceImg = null;
+        let activeEnhanceFilter = 'none';
+        const enhCanvas = document.getElementById('enhance-canvas');
+        const enhCtx = enhCanvas.getContext('2d', { willReadFrequently: true });
+
+        function applySharpenToContext(ctx, width, height, amount) {
+            if (amount <= 0) return;
+            const imgData = ctx.getImageData(0, 0, width, height);
+            const src = imgData.data;
+            const dstData = ctx.createImageData(width, height);
+            const dst = dstData.data;
+            const mix = (amount / 100) * 0.85;
+
+            for (let y = 0; y < height; y++) {
+                for (let x = 0; x < width; x++) {
+                    const idx = (y * width + x) * 4;
+                    if (x === 0 || y === 0 || x === width - 1 || y === height - 1) {
+                        dst[idx] = src[idx];
+                        dst[idx + 1] = src[idx + 1];
+                        dst[idx + 2] = src[idx + 2];
+                        dst[idx + 3] = src[idx + 3];
+                        continue;
+                    }
+                    const top = ((y - 1) * width + x) * 4;
+                    const bottom = ((y + 1) * width + x) * 4;
+                    const left = (y * width + (x - 1)) * 4;
+                    const right = (y * width + (x + 1)) * 4;
+
+                    for (let c = 0; c < 3; c++) {
+                        const sharpVal = 5 * src[idx + c] - src[top + c] - src[bottom + c] - src[left + c] - src[right + c];
+                        dst[idx + c] = Math.min(255, Math.max(0, src[idx + c] * (1 - mix) + sharpVal * mix));
+                    }
+                    dst[idx + 3] = src[idx + 3];
+                }
+            }
+            ctx.putImageData(dstData, 0, 0);
+        }
+
+        function renderEnhancedImage() {
+            if (!enhanceImg) return;
+            // Escalar 2x para Ultra HD
+            const w = enhanceImg.width * 2;
+            const h = enhanceImg.height * 2;
+            enhCanvas.width = w;
+            enhCanvas.height = h;
+
+            const sharpness = parseInt(document.getElementById('enh-sharp').value, 10);
+            const contrast = parseInt(document.getElementById('enh-contrast').value, 10);
+            const sat = parseInt(document.getElementById('enh-sat').value, 10);
+
+            let extraFilter = '';
+            if (activeEnhanceFilter === 'anime') {
+                extraFilter = `contrast(${Math.round(contrast * 1.12)}%) saturate(${Math.round(sat * 1.32)}%) brightness(105%)`;
+            } else if (activeEnhanceFilter === 'cinema') {
+                extraFilter = `contrast(${Math.round(contrast * 1.22)}%) saturate(${Math.round(sat * 0.85)}%) brightness(96%)`;
+            } else if (activeEnhanceFilter === 'warm') {
+                extraFilter = `contrast(${contrast}%) saturate(${Math.round(sat * 1.15)}%) sepia(24%) brightness(104%)`;
+            } else if (activeEnhanceFilter === 'cool') {
+                extraFilter = `contrast(${Math.round(contrast * 1.06)}%) saturate(${Math.round(sat * 1.08)}%) hue-rotate(185deg) sepia(12%) hue-rotate(-185deg) brightness(103%)`;
+            } else if (activeEnhanceFilter === 'neon') {
+                extraFilter = `contrast(${Math.round(contrast * 1.25)}%) saturate(${Math.round(sat * 1.45)}%) hue-rotate(-12deg) brightness(104%)`;
+            } else if (activeEnhanceFilter === 'vintage') {
+                extraFilter = `contrast(${Math.round(contrast * 0.94)}%) saturate(${Math.round(sat * 0.82)}%) sepia(42%) brightness(103%)`;
+            } else if (activeEnhanceFilter === 'bw') {
+                extraFilter = `contrast(${Math.round(contrast * 1.25)}%) grayscale(100%) brightness(102%)`;
+            } else if (activeEnhanceFilter === 'pastel') {
+                extraFilter = `contrast(${Math.round(contrast * 0.90)}%) saturate(${Math.round(sat * 0.88)}%) brightness(110%)`;
+            } else if (activeEnhanceFilter === 'sunset') {
+                extraFilter = `contrast(${Math.round(contrast * 1.12)}%) saturate(${Math.round(sat * 1.28)}%) sepia(28%) hue-rotate(-14deg) brightness(104%)`;
+            } else if (activeEnhanceFilter === 'emerald') {
+                extraFilter = `contrast(${Math.round(contrast * 1.10)}%) saturate(${Math.round(sat * 1.18)}%) hue-rotate(16deg) brightness(102%)`;
+            } else if (activeEnhanceFilter === 'studio') {
+                extraFilter = `contrast(${Math.round(contrast * 1.18)}%) saturate(${Math.round(sat * 1.06)}%) brightness(108%)`;
+            } else {
+                extraFilter = `contrast(${contrast}%) saturate(${sat}%) brightness(102%)`;
+            }
+
+            enhCtx.imageSmoothingEnabled = true;
+            enhCtx.imageSmoothingQuality = 'high';
+            enhCtx.filter = extraFilter;
+            enhCtx.drawImage(enhanceImg, 0, 0, w, h);
+            enhCtx.filter = 'none';
+
+            // Aplicar matiz sutil de atmósfera en filtros especiales
+            if (activeEnhanceFilter === 'cool') {
+                enhCtx.save();
+                enhCtx.globalCompositeOperation = 'soft-light';
+                enhCtx.fillStyle = 'rgba(56, 189, 248, 0.22)';
+                enhCtx.fillRect(0, 0, w, h);
+                enhCtx.restore();
+            } else if (activeEnhanceFilter === 'neon') {
+                enhCtx.save();
+                enhCtx.globalCompositeOperation = 'soft-light';
+                const neonGrad = enhCtx.createLinearGradient(0, 0, w, h);
+                neonGrad.addColorStop(0, 'rgba(192, 132, 252, 0.25)');
+                neonGrad.addColorStop(1, 'rgba(34, 211, 238, 0.25)');
+                enhCtx.fillStyle = neonGrad;
+                enhCtx.fillRect(0, 0, w, h);
+                enhCtx.restore();
+            } else if (activeEnhanceFilter === 'pastel') {
+                enhCtx.save();
+                enhCtx.globalCompositeOperation = 'soft-light';
+                enhCtx.fillStyle = 'rgba(249, 168, 212, 0.24)';
+                enhCtx.fillRect(0, 0, w, h);
+                enhCtx.restore();
+            } else if (activeEnhanceFilter === 'sunset') {
+                enhCtx.save();
+                enhCtx.globalCompositeOperation = 'soft-light';
+                const sunGrad = enhCtx.createLinearGradient(0, 0, 0, h);
+                sunGrad.addColorStop(0, 'rgba(251, 146, 60, 0.26)');
+                sunGrad.addColorStop(1, 'rgba(244, 63, 94, 0.20)');
+                enhCtx.fillStyle = sunGrad;
+                enhCtx.fillRect(0, 0, w, h);
+                enhCtx.restore();
+            } else if (activeEnhanceFilter === 'emerald') {
+                enhCtx.save();
+                enhCtx.globalCompositeOperation = 'soft-light';
+                enhCtx.fillStyle = 'rgba(16, 185, 129, 0.20)';
+                enhCtx.fillRect(0, 0, w, h);
+                enhCtx.restore();
+            }
+
+            // Aplicar realce de nitidez HD
+            applySharpenToContext(enhCtx, w, h, sharpness);
+        }
+
+        document.querySelectorAll('.enh-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.enh-filter-btn').forEach(b => {
+                    b.classList.remove('active', 'border-cyan-400', 'bg-cyan-500/25', 'text-white');
+                    b.classList.add('border-woneBorder', 'bg-woneCard', 'text-gray-300');
+                });
+                btn.classList.add('active', 'border-cyan-400', 'bg-cyan-500/25', 'text-white');
+                btn.classList.remove('border-woneBorder', 'bg-woneCard', 'text-gray-300');
+
+                activeEnhanceFilter = btn.getAttribute('data-filter');
+                document.getElementById('enh-filter-active-label').textContent = btn.getAttribute('data-label');
+                renderEnhancedImage();
+            });
+        });
+
+        document.getElementById('enhance-upload').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const img = new Image();
+            img.onload = async () => {
+                enhanceImg = await enhanceUploadedImageToHD(img);
+                document.getElementById('enhance-workspace').classList.remove('hidden');
+                renderEnhancedImage();
+                showToast('Imagen escalada a Ultra HD 2x', 'success');
+            };
+            img.src = URL.createObjectURL(file);
+        });
+
+        ['enh-sharp', 'enh-contrast', 'enh-sat'].forEach(id => {
+            document.getElementById(id).addEventListener('input', (e) => {
+                document.getElementById(`${id}-val`).textContent = `${e.target.value}%`;
+                renderEnhancedImage();
+            });
+        });
+
+        document.getElementById('btn-download-enhance').addEventListener('click', () => {
+            if (!enhanceImg) return;
+            const exportMode = document.getElementById('enh-export-size').value;
+            if (exportMode === '600') {
+                const scale = 600 / Math.max(enhCanvas.width, enhCanvas.height);
+                const outW = Math.round(enhCanvas.width * scale);
+                const outH = Math.round(enhCanvas.height * scale);
+                const outCanvas = document.createElement('canvas');
+                outCanvas.width = outW;
+                outCanvas.height = outH;
+                const outCtx = outCanvas.getContext('2d');
+                outCtx.imageSmoothingEnabled = true;
+                outCtx.imageSmoothingQuality = 'high';
+                outCtx.drawImage(enhCanvas, 0, 0, outW, outH);
+                triggerDownload(outCanvas.toDataURL('image/png', 1.0), `Wonelux_xatimg_${outW}x${outH}_HD.png`);
+                showToast(`Imagen optimizada para xatimg.com (${outW}x${outH}px) descargada`, 'success');
+            } else {
+                triggerDownload(enhCanvas.toDataURL('image/png', 1.0), 'Wonelux_UltraHD_Enhanced.png');
+                showToast('Imagen Ultra HD descargada', 'success');
+            }
+        });
+
+        // =========================================================================
+        // HERRAMIENTA 2: RECORTE LIBRE DE IMAGEN HD
+        // =========================================================================
+        let cropImg = null;
+        let cropZoom = 1;
+        const cropCanvas = document.getElementById('crop-canvas');
+        const cropCtx = cropCanvas.getContext('2d');
+
+        function renderCrop() {
+            if (!cropImg) return;
+            const size = 600;
+            cropCtx.clearRect(0, 0, size, size);
+            cropCtx.imageSmoothingEnabled = true;
+            cropCtx.imageSmoothingQuality = 'high';
+
+            const scale = Math.max(size / cropImg.width, size / cropImg.height) * cropZoom;
+            const w = cropImg.width * scale;
+            const h = cropImg.height * scale;
+            cropCtx.drawImage(cropImg, (size - w) / 2, (size - h) / 2, w, h);
+        }
+
+        document.getElementById('crop-upload').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const img = new Image();
+            img.onload = async () => {
+                cropImg = await enhanceUploadedImageToHD(img);
+                document.getElementById('crop-workspace').classList.remove('hidden');
+                renderCrop();
+            };
+            img.src = URL.createObjectURL(file);
+        });
+
+        document.getElementById('crop-zoom').addEventListener('input', (e) => {
+            cropZoom = parseFloat(e.target.value);
+            renderCrop();
+        });
+
+        document.getElementById('btn-remove-bg-sim').addEventListener('click', () => {
+            if (!cropImg) {
+                showToast('Sube primero una imagen para eliminar el fondo', 'info');
+                return;
+            }
+            const imgData = cropCtx.getImageData(0, 0, 600, 600);
+            const d = imgData.data;
+            const bgR = d[0], bgG = d[1], bgB = d[2];
+            for (let i = 0; i < d.length; i += 4) {
+                if (Math.abs(d[i] - bgR) < 35 && Math.abs(d[i+1] - bgG) < 35 && Math.abs(d[i+2] - bgB) < 35) {
+                    d[i+3] = 0;
+                }
+            }
+            cropCtx.putImageData(imgData, 0, 0);
+            showToast('Fondo eliminado en HD', 'success');
+        });
+
+        document.getElementById('btn-download-crop').addEventListener('click', () => {
+            if (!cropImg) return;
+            triggerDownload(cropCanvas.toDataURL('image/png', 1.0), 'Wonelux_Recorte_600px_HD.png');
+            showToast('Recorte HD descargado', 'success');
+        });
+
+        // =========================================================================
+        // HERRAMIENTA 3: DE VIDEO A GIF HD
+        // =========================================================================
+        const v2gPlayer = document.getElementById('v2g-player');
+        document.getElementById('v2g-upload').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            v2gPlayer.src = URL.createObjectURL(file);
+            v2gPlayer.classList.remove('hidden');
+            showToast('Video cargado. Pulsa Exportar Fragmento a GIF HD', 'success');
+        });
+
+        document.getElementById('btn-convert-v2g').addEventListener('click', async () => {
+            if (!v2gPlayer.src) {
+                showToast('Sube primero un archivo MP4 o WebM', 'error');
+                return;
+            }
+            const size = parseInt(document.getElementById('v2g-res').value, 10) || 130;
+            const fps = parseInt(document.getElementById('v2g-fps').value, 10) || 15;
+            showToast(`Capturando cuadros en HD (${size}x${size}px) compatible con xatimg.com...`, 'info');
+
+            const hdSize = 600;
+            const hdCanvas = document.createElement('canvas');
+            hdCanvas.width = hdSize;
+            hdCanvas.height = hdSize;
+            const hdCtx = hdCanvas.getContext('2d');
+            hdCtx.imageSmoothingEnabled = true;
+            hdCtx.imageSmoothingQuality = 'high';
+
+            const c = document.createElement('canvas');
+            c.width = size;
+            c.height = size;
+            const ctx = c.getContext('2d', { willReadFrequently: true });
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+
+            const duration = Math.min(v2gPlayer.duration || 2, 2.5);
+            const framesCount = Math.min(35, Math.max(2, Math.floor(duration * fps)));
+            const delayCs = Math.max(2, Math.round(100 / fps));
+            const framesList = [];
+
+            for (let i = 0; i < framesCount; i++) {
+                v2gPlayer.currentTime = (i / fps);
+                await new Promise(r => setTimeout(r, 60));
+                const scale = Math.max(hdSize / v2gPlayer.videoWidth, hdSize / v2gPlayer.videoHeight);
+                const w = v2gPlayer.videoWidth * scale;
+                const h = v2gPlayer.videoHeight * scale;
+                hdCtx.clearRect(0, 0, hdSize, hdSize);
+                hdCtx.drawImage(v2gPlayer, (hdSize - w) / 2, (hdSize - h) / 2, w, h);
+
+                ctx.clearRect(0, 0, size, size);
+                ctx.drawImage(hdCanvas, 0, 0, size, size);
+                applySharpenToContext(ctx, size, size, 12);
+                framesList.push(ctx.getImageData(0, 0, size, size));
+            }
+
+            const gifBlob = encodeStandardGif89a(framesList, size, size, delayCs);
+            triggerDownload(URL.createObjectURL(gifBlob), `Wonelux_Video2GIF_${size}px_xatimg.gif`);
+            showToast(`¡Video convertido a GIF HD (${size}x${size}px) descargado!`, 'success');
+        });
+
+        // =========================================================================
+        // HERRAMIENTA 8: PCBACKS Y PSTYLE
+        // =========================================================================
+        let pcbackImages = [];
+        document.getElementById('pcback-upload').addEventListener('change', async (e) => {
+            const files = Array.from(e.target.files);
+            if (!files.length) return;
+            pcbackImages = await Promise.all(files.map(f => new Promise(res => {
+                const img = new Image();
+                img.onload = async () => res(await enhanceUploadedImageToHD(img));
+                img.src = URL.createObjectURL(f);
+            })));
+            const pCanvas = document.getElementById('pcback-preview-canvas');
+            const pCtx = pCanvas.getContext('2d');
+            pCtx.drawImage(pcbackImages[0], 0, 0, pCanvas.width, pCanvas.height);
+            showToast(`${pcbackImages.length} imágenes cargadas en HD para Pcback/Pstyle`, 'success');
+        });
+
+        document.getElementById('btn-create-pcback').addEventListener('click', async () => {
+            if (!pcbackImages.length) {
+                showToast('Sube primero una secuencia de imágenes', 'error');
+                return;
+            }
+            const [w, h] = document.getElementById('pcback-format').value.split('x').map(Number);
+            const fps = parseInt(document.getElementById('pcback-fps').value, 10) || 10;
+
+            showToast(`Generando GIF89a ${w}x${h}px compatible con xatimg.com...`, 'info');
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            const ctx = c.getContext('2d', { willReadFrequently: true });
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+
+            const delayCs = Math.max(2, Math.round(100 / fps));
+            const framesList = [];
+
+            pcbackImages.forEach(img => {
+                ctx.clearRect(0, 0, w, h);
+                ctx.drawImage(img, 0, 0, w, h);
+                framesList.push(ctx.getImageData(0, 0, w, h));
+            });
+
+            const gifBlob = encodeStandardGif89a(framesList, w, h, delayCs);
+            triggerDownload(URL.createObjectURL(gifBlob), `Wonelux_Pcback_${w}x${h}_xatimg.gif`);
+            showToast(`¡Pcback/Pstyle GIF (${w}x${h}px) compatible con xatimg.com descargado!`, 'success');
+        });
+
+        // Iniciar aplicación al cargar la ventana
+        window.onload = function () {
+            renderPresetSelector();
+            renderPreset2Selector();
+            createDefaultDemoImage();
+            requestAnimationFrame(animateBlinkPreview);
+            requestAnimationFrame(animateBlink2Preview);
+        };
+    </script>
+</body>
+</html>
